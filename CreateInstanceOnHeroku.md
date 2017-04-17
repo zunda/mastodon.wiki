@@ -1,0 +1,62 @@
+## Herokuアプリの準備
+
+```
+APP_NAME=<希望のアプリ名>
+heroku create $APP_NAME
+heroku buildpacks:add heroku/nodejs -a $APP_NAME
+heroku buildpacks:add heroku/ruby -a $APP_NAME
+heroku addons:create heroku-postgresql -a $APP_NAME
+heroku addons:create heroku-redis -a $APP_NAME
+```
+
+必要ならPapertrailやLogentriesなども付けておく
+
+## デプロイ
+
+コードをデプロイする。例えば、
+
+```
+git clone https://github.com/tootsuite/mastodon.git
+cd mastodon
+heroku git:remote -a $APP_NAME
+git push heroku master
+```
+
+データベースのマイグレーション
+
+```
+heroku run rails db:migrate -a $APP_NAME
+heroku run rails db:seed -a $APP_NAME
+```
+
+アプリケーションの設定
+
+```
+heroku config:set LOCAL_DOMAIN=$APP_NAME.herokuapp.com -a $APP_NAME
+heroku config:set PAPERCLIP_SECRET=`heroku run rails secret -a $APP_NAME` -a $APP_NAME
+heroku config:set SECRET_KEY_BASE=`heroku run rails secret -a $APP_NAME` -a $APP_NAME
+heroku config:set OTP_SECRET=`heroku run rails secret -a $APP_NAME` -a $APP_NAME
+```
+
+- [ ] シークレットのもっと良い取得方法
+
+## ユーザー登録
+`http://$APP_NAME.herokuapp.com`から自分のユーザー名、メールアドレス、パスワードを登録する
+
+メールアドレスの確認
+
+```
+heroku run rails mastodon:confirm_email USER_EMAIL=<メールアドレス> -a $APP_NAME
+```
+
+自分を管理者にする
+
+```
+heroku run rails mastodon:make_admin USERNAME=<ユーザー名> -a $APP_NAME
+```
+
+## ファイルストアの設定
+- [ ] S3の設定方法
+
+## メールの設定
+- [ ] Mailgunの設定方法
