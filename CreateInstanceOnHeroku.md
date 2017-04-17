@@ -9,7 +9,7 @@ heroku addons:create heroku-postgresql -a $APP_NAME
 heroku addons:create heroku-redis -a $APP_NAME
 ```
 
-必要ならPapertrailかLogentriesなども付けておく。
+PapertrailかLogentriesなども付けておくとよい。
 
 ## デプロイ
 
@@ -41,6 +41,12 @@ heroku config:set OTP_SECRET=`heroku run rails secret -a $APP_NAME` -a $APP_NAME
 - [ ] シークレットのもっと良い取得方法
 
 ## ユーザー登録
+Dynoをスケールする
+
+```
+heroku ps:scale web=1 worker=1 -a $APP_NAME
+```
+
 `http://$APP_NAME.herokuapp.com`から自分のユーザー名、メールアドレス、パスワードを登録する
 
 メールアドレスの確認
