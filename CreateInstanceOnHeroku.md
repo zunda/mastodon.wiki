@@ -9,7 +9,7 @@ heroku addons:create heroku-postgresql -a $APP_NAME
 heroku addons:create heroku-redis -a $APP_NAME
 ```
 
-必要ならPapertrailやLogentriesなども付けておく
+必要ならPapertrailかLogentriesなども付けておく。
 
 ## デプロイ
 
