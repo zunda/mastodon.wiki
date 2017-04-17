@@ -1,3 +1,30 @@
+# Heroku Buttonを使う
+## デプロイ
+https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Heroku-guide.md のHeroku Buttonを押し、
+- `App Name`を希望のアプリ名に
+- `S3_ENABLED`を`false`に
+- `LOCAL_DOMAIN`を`<アプリ名>.herokuapp.com`に
+変更して、Deployボタンを押す
+
+## ユーザー登録
+デプロイできたら、Viewボタンを押してアプリケーションを開き、自分のユーザー名、メールアドレス、パスワードを登録する
+
+メールアドレスの確認
+
+```
+heroku run rails mastodon:confirm_email USER_EMAIL=<メールアドレス> -a <アプリ名>
+```
+
+自分を管理者にする
+
+```
+heroku run rails mastodon:make_admin USERNAME=<ユーザー名> -a <アプリ名>
+```
+
+ここまででMastodonを使ってみることができるはずです。アップロードされたファイルはDynoの再起動で消えちゃうので注意。
+
+
+# Heroku CLIを使う
 ## Herokuアプリの準備
 
 ```
