@@ -4,6 +4,7 @@ https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Heroku-g
 - `App Name`を希望のアプリ名に
 - `S3_ENABLED`を`false`に
 - `LOCAL_DOMAIN`を`<アプリ名>.herokuapp.com`に
+
 変更して、Deployボタンを押す
 
 ## ユーザー登録
