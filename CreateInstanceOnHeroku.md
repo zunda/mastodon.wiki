@@ -61,6 +61,7 @@ heroku run rails db:seed -a $APP_NAME
 アプリケーションの設定
 
 ```
+heroku config:set HEROKU=true -a $APP_NAME
 heroku config:set LOCAL_DOMAIN=$APP_NAME.herokuapp.com -a $APP_NAME
 heroku config:set PAPERCLIP_SECRET=`heroku run rails secret -a $APP_NAME` -a $APP_NAME
 heroku config:set SECRET_KEY_BASE=`heroku run rails secret -a $APP_NAME` -a $APP_NAME
