@@ -102,7 +102,77 @@ heroku logs -t -a $APP_NAME
 
 # 追加の設定
 ## ファイルストアの設定
-- [ ] S3の設定方法
+Mastodonはデフォルトではdynoのファイルシステムにアイコンやメディアなどのファイルを格納します。これらのファイルは1日に1度のdynoの再起動の際に消えてしまいます。
+
+Amazon S3のバケットを作成し、そこにファイルを格納するようにします。著者はAWSについて詳しくないので下記の記述には誤りや危険な設定が含まれる可能性があります。気づいたことがあればお知らせください。
+
+### バケットの作成
+https://aws.amazon.com/ からログインし、[AWS Management Console](https://console.aws.amazon.com/console/)に進み、AWS servicesからS3を検索し、クリックして、
+
+- Create bucketをクリック、
+- bucket nameを設定 (ファイルのダウンロード元のホスト名の一部として使われます)、
+- regionを設定、
+- versioning、logging、tagsを適宜設定、
+- permissionはデフォルト (Ownerのみ読み書き)、
+
+して作成する。
+
+### IAMユーザーの作成
+まずIAMユーザーに付与する権限を定義します。
+
+https://aws.amazon.com/ からログインし、[AWS Management Console](https://console.aws.amazon.com/console/)に進み、AWS servicesからIAMを検索し、クリックして、
+
+- Policiesをクリック、
+- Create policyをクリック、
+- Create Your Own Policyをクリック、
+- Policy NameとDescriptionを適宜設定、Policy Documentに下記をペースト、
+- Create Policyをクリック
+
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": "s3:*",
+            "Resource": [
+                "arn:aws:s3:::<バケット名>",
+                "arn:aws:s3:::<バケット名>/*"
+            ]
+        }
+    ]
+}
+```
+
+次にIAMユーザーを作成します。
+
+https://aws.amazon.com/ からログインし、[AWS Management Console](https://console.aws.amazon.com/console/)に進み、AWS servicesからIAMを検索し、クリックして、
+
+- Usersをクリック、
+- Add userをクリック、
+- User nameを設定、
+- Programmatic accessを選択、
+- Attach existing policies directlyを選択、
+- 上記で作成したポリシーを検索して選択、
+- Reviewをクリック、
+- Create userをクリック
+
+Access key IDとSecret access keyが表示されている状態で次に進みます。
+
+### アプリケーションの設定
+Config varを設定します。`S3_HOSTNAME`はリージョンによって異なるかもしれません。下記の例は`us-east-1`のものです。
+
+```
+$ heroku config:set S3_ENABLED=true
+$ heroku config:set S3_BUCKET=<バケット名>
+$ heroku config:set AWS_ACCESS_KEY_ID=<作成したIAMユーザーのものをペースト>
+$ heroku config:set AWS_SECRET_ACCESS_KEY=<作成したIAMユーザーのものをペースト>
+$ heroku config:set S3_REGION=<us-east-1などのリージョン名>
+$ heroku config:set S3_PROTOCOL=https
+$ heroku config:set S3_HOSTNAME=s3.amazonaws.com
+```
+
+ここまででアイコンやメディアファイルがS3に保存されるようになったはずです。Mastodonから何かアップロードし、AWSのS3のコンソールから確認してみてください。
 
 ## メールの設定
 `rails mastodon:confirm_email`コマンドを使う場合にはこの作業は不要です。
