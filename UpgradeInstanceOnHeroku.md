@@ -22,7 +22,19 @@ Heroku Buttonを使った場合、あるいは、Heroku CLIを使った場合の
 - [ ] そのうち
 
 ## Heroku CLIを使った場合
-- [ ] そのうち
+
+```
+git clone https://github.com/tootsuite/mastodon.git
+```
+
+した場合、
+
+```
+git pull
+git push heroku master
+```
+
+など。
 
 # データベースをmigrateする
 ```
