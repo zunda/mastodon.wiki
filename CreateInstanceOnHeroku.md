@@ -194,13 +194,20 @@ $ for v in SMTP_SERVER SMTP_PORT SMTP_LOGIN SMTP_PASSWORD; do
   heroku config:set $v=`heroku config:get MAILGUN_$v -a $APP_NAME` -a $APP_NAME
 done
 ```
+
 ## カスタムドメインでの運用
+下記のコマンドで、カスタムドメインを使ってアプリケーションにアクセスできるようになります。
+
 ```
 heroku domains:add <インスタンスのFQDN> -a $APP_NAME
 ```
 
+### DNSの設定
+
 インスタンスのFQDNが、`CNAME`で、上記のコマンドで表示されたターゲット`<インスタンスのFQDN>.herokudns.com`を指すように設定する。
 トップレベルドメインを使う場合には、`ANAME`あるいは`ALIAS`レコードにしてください (業者によっては利用できません)。
+
+### HTTPSの利用
 
 [Automated Certificate Management](https://devcenter.heroku.com/articles/automated-certificate-management)を利用する場合には、Hobby以上のdynoを利用する必要があります (dynoの稼働時間に比例した料金がかかります):
 
