@@ -12,7 +12,7 @@ Manaeg appボタンからダッシュボードを開き、Dyno formationからCo
 ## ユーザー登録
 デプロイできたら、Viewボタンを押してアプリケーションを開き、自分のユーザー名、メールアドレス、パスワードを登録する。
 
-メールアドレスの確認
+メールアドレスの確認。下記、メールの設定作業をしておけば、メールを受信して確認することもできます。
 
 ```
 heroku run rails mastodon:confirm_email USER_EMAIL=<メールアドレス> -a <アプリ名>
@@ -79,7 +79,7 @@ heroku ps:scale web=1 worker=1 -a $APP_NAME
 
 `http://$APP_NAME.herokuapp.com`から自分のユーザー名、メールアドレス、パスワードを登録する
 
-メールアドレスの確認
+メールアドレスの確認。下記、メールの設定作業をしておけば、メールを受信して確認することもできます。
 
 ```
 heroku run rails mastodon:confirm_email USER_EMAIL=<メールアドレス> -a $APP_NAME
@@ -100,15 +100,31 @@ heroku run rails mastodon:make_admin USERNAME=<ユーザー名> -a $APP_NAME
 heroku logs -t -a $APP_NAME
 ```
 
-# 参考文献
-- https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Heroku-guide.md
-- https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Administration-guide.md
-
----
-
 # 追加の設定
 ## ファイルストアの設定
 - [ ] S3の設定方法
 
 ## メールの設定
-- [ ] Mailgunの設定方法
+`rails mastodon:confirm_email`コマンドを使う場合にはこの作業は不要です。
+
+ここではMailgunを使ってみています。
+
+```
+heroku addons:create mailgun -a $APP_NAME
+heroku addons:open mailgun -a $APP_NAME
+```
+
+電話番号を入力してアカウントを認証してもらい、一番下のAuthorized RecipientsにMastodonのユーザー登録に利用するメールアドレスを追加し、ベリファイしておく。
+
+Config varを設定する
+
+```
+$ heroku config:set SMTP_FROM_ADDRESS=<メールアドレス>
+$ for v in SMTP_SERVER SMTP_PORT SMTP_LOGIN SMTP_PASSWORD; do
+  heroku config:set $v=`heroku config:get MAILGUN_$v`
+done
+```
+
+# 参考文献
+- https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Heroku-guide.md
+- https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Administration-guide.md
