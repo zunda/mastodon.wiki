@@ -176,6 +176,8 @@ $ heroku config:set S3_HOSTNAME=s3.amazonaws.com -a $APP_NAME
 
 ここまででアイコンやメディアファイルがS3に保存されるようになったはずです。Mastodonから何かアップロードし、AWSのS3のコンソールから確認してみてください。
 
+[Bucketterアドオン](https://elements.heroku.com/addons/bucketeer)が利用できるかもしれません。$5/月から。
+
 ## メールの設定
 `rails mastodon:confirm_email`コマンドを使う場合にはこの作業は不要です。
 
