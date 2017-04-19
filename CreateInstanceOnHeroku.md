@@ -1,3 +1,5 @@
+Heroku Buttonを使う手順、または、Heroku CLIを使う手順に従ってデプロイして、必要なら追加の設定もしてください。
+
 # Heroku Buttonを使う
 ## デプロイ
 https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Heroku-guide.md のHeroku Buttonを押し、
@@ -12,7 +14,7 @@ Manaeg appボタンからダッシュボードを開き、Dyno formationからCo
 ## ユーザー登録
 デプロイできたら、Viewボタンを押してアプリケーションを開き、自分のユーザー名、メールアドレス、パスワードを登録する。
 
-メールアドレスの確認。下記、メールの設定作業をしておけば、メールを受信して確認することもできます。
+メールアドレスの確認。(追加の設定にあるメールの設定作業をしておけば、メールを受信して確認することもできます。)
 
 ```
 heroku run rails mastodon:confirm_email USER_EMAIL=<メールアドレス> -a <アプリ名>
@@ -79,7 +81,7 @@ heroku ps:scale web=1 worker=1 -a $APP_NAME
 
 `http://$APP_NAME.herokuapp.com`から自分のユーザー名、メールアドレス、パスワードを登録する
 
-メールアドレスの確認。下記、メールの設定作業をしておけば、メールを受信して確認することもできます。
+メールアドレスの確認。(追加の設定にあるメールの設定作業をしておけば、メールを受信して確認することもできます。)
 
 ```
 heroku run rails mastodon:confirm_email USER_EMAIL=<メールアドレス> -a $APP_NAME
