@@ -163,13 +163,13 @@ Access key IDとSecret access keyが表示されている状態で次に進み�
 Config varを設定します。`S3_HOSTNAME`はリージョンによって異なるかもしれません。下記の例は`us-east-1`のものです。
 
 ```
-$ heroku config:set S3_ENABLED=true
-$ heroku config:set S3_BUCKET=<バケット名>
-$ heroku config:set AWS_ACCESS_KEY_ID=<作成したIAMユーザーのものをペースト>
-$ heroku config:set AWS_SECRET_ACCESS_KEY=<作成したIAMユーザーのものをペースト>
-$ heroku config:set S3_REGION=<us-east-1などのリージョン名>
-$ heroku config:set S3_PROTOCOL=https
-$ heroku config:set S3_HOSTNAME=s3.amazonaws.com
+$ heroku config:set S3_ENABLED=true -a $APP_NAME
+$ heroku config:set S3_BUCKET=<バケット名> -a $APP_NAME
+$ heroku config:set AWS_ACCESS_KEY_ID=<作成したIAMユーザーのものをペースト> -a $APP_NAME
+$ heroku config:set AWS_SECRET_ACCESS_KEY=<作成したIAMユーザーのものをペースト> -a $APP_NAME
+$ heroku config:set S3_REGION=<us-east-1などのリージョン名> -a $APP_NAME
+$ heroku config:set S3_PROTOCOL=https -a $APP_NAME
+$ heroku config:set S3_HOSTNAME=s3.amazonaws.com -a $APP_NAME
 ```
 
 ここまででアイコンやメディアファイルがS3に保存されるようになったはずです。Mastodonから何かアップロードし、AWSのS3のコンソールから確認してみてください。
@@ -189,10 +189,36 @@ heroku addons:open mailgun -a $APP_NAME
 Config varを設定する
 
 ```
-$ heroku config:set SMTP_FROM_ADDRESS=<メールアドレス>
+$ heroku config:set SMTP_FROM_ADDRESS=<メールアドレス>  -a $APP_NAME
 $ for v in SMTP_SERVER SMTP_PORT SMTP_LOGIN SMTP_PASSWORD; do
-  heroku config:set $v=`heroku config:get MAILGUN_$v`
+  heroku config:set $v=`heroku config:get MAILGUN_$v -a $APP_NAME` -a $APP_NAME
 done
+```
+## カスタムドメインでの運用
+```
+heroku domains:add <インスタンスのFQDN> -a $APP_NAME
+```
+
+インスタンスのFQDNが、`CNAME`で、上記のコマンドで表示されたターゲット`<インスタンスのFQDN>.herokudns.com`を指すように設定する。
+トップレベルドメインを使う場合には、`ANAME`あるいは`ALIAS`レコードにしてください (業者によっては利用できません)。
+
+[Automated Certificate Management](https://devcenter.heroku.com/articles/automated-certificate-management)を利用する場合には、Hobby以上のdynoを利用する必要があります (dynoの稼働時間に比例した料金がかかります):
+
+```
+heroku ps:type hobby -a $APP_NAME
+heroku certs:auto:enable -a $APP_NAME
+```
+
+しばらくして、下記のコマンドが`OK`を表示するようになれば、HTTPSでのアクセスが可能です。
+
+```
+heroku certs:auto -a $APP_NAME
+```
+
+下記でMastodonがHTTP経由のアクセスをHTTPSにリダイレクトします。
+
+```
+heroku config:set LOCAL_HTTPS=true -a $APP_NAME
 ```
 
 # 参考文献
