@@ -209,7 +209,7 @@ heroku domains:add <インスタンスのFQDN> -a $APP_NAME
 
 ### HTTPSの利用
 
-[Automated Certificate Management](https://devcenter.heroku.com/articles/automated-certificate-management)を利用する場合には、Hobby以上のdynoを利用する必要があります (dynoの稼働時間に比例した料金がかかります):
+[Automated Certificate Management](https://devcenter.heroku.com/articles/automated-certificate-management)を利用する場合には、Hobby以上のdynoを利用する必要があります (dynoの稼働時間に比例した料金がかかります)
 
 ```
 heroku ps:type hobby -a $APP_NAME
