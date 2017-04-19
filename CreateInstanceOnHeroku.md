@@ -93,12 +93,20 @@ heroku run rails mastodon:make_admin USERNAME=<ユーザー名> -a $APP_NAME
 
 ここまででMastodonを使ってみることができるはずです。アップロードされたファイルはDynoの再起動で消えちゃうので注意。
 
-## 参考文献
+# うまくいかない時は
+アプリケーションのログを見ながらアクセスしてみる
+
+```
+heroku logs -t -a $APP_NAME
+```
+
+# 参考文献
 - https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Heroku-guide.md
 - https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Administration-guide.md
 
 ---
 
+# 追加の設定
 ## ファイルストアの設定
 - [ ] S3の設定方法
 
