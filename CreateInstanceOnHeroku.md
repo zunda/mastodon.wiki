@@ -222,10 +222,11 @@ heroku certs:auto:enable -a $APP_NAME
 heroku certs:auto -a $APP_NAME
 ```
 
-下記でMastodonがHTTP経由のアクセスをHTTPSにリダイレクトします。
+下記でMastodonがHTTP経由のアクセスをHTTPSにリダイレクトします。自ドメインの設定も直しておく。
 
 ```
 heroku config:set LOCAL_HTTPS=true -a $APP_NAME
+heroku config:set LOCAL_DOMAIN=<インスタンスのFQDN> -a $APP_NAME
 ```
 
 # 参考文献
