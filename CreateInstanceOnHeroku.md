@@ -1,4 +1,4 @@
-Heroku Buttonを使う手順、または、Heroku CLIを使う手順に従ってデプロイして、必要なら追加の設定もしてください。
+Heroku Buttonを使う手順、または、Heroku CLIを使う手順に従ってデプロイして、必要なら追加の設定もしてください。現在のところ[Streaming APIは動作しません](https://github.com/tootsuite/mastodon/issues/1119)。
 
 # Heroku Buttonを使う
 ## デプロイ
