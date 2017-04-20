@@ -4,11 +4,11 @@ Hobby-devプランのHeroku Postgresは10000行までしか保存できないと
 下記の手順は未検証です
 
 ```
-heroku addons:create heroku-postgresql:hobby-basic -a $APP_NAME
+heroku addons:create heroku-postgresql:hobby-basic --as PG_HOBBY_BASIC -a $APP_NAME
 heroku maintenance:on -a $APP_NAME
 heroku ps:scale worker=0 -a $APP_NAME
-heroku pg:copy DATABASE_URL HEROKU_POSTGRESQL_<上記で作成したデータベースの色> -a $APP_NAME
-heroku pg:promote HEROKU_POSTGRESQL_<上記で作成したデータベースの色> -a $APP_NAME
+heroku pg:copy DATABASE_URL PG_HOBBY_BASIC -a $APP_NAME
+heroku pg:promote PG_HOBBY_BASIC -a $APP_NAME
 heroku ps:scale worker=1 -a $APP_NAME
 heroku maintenance:off -a $APP_NAME
 ```
