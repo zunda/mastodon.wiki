@@ -9,7 +9,9 @@ https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Heroku-g
 
 変更して、Deployボタンを押す。
 
-Manaeg appボタンからダッシュボードを開き、Dyno formationからConfigure Dynosをたどり、worker dynoをONにする。
+Manage appボタンからダッシュボードを開き、Dyno formationからConfigure Dynosをたどり、worker dynoをONにする。
+
+Manage appボタンからダッシュボードを開き、Installed add-onsからConfigure add-onsをたどり、Add-ons欄の検索窓に`Heroku Scheduler`とタイプしてProvisionし、リストに追加されたHeroku Schedulerをクリックし、開いたHeroku Schedulerのダッシュボードで、Add new jobをクリックし、`rake mastodon:daily`をDailyでSaveする。
 
 ## ユーザー登録
 デプロイできたら、Viewボタンを押してアプリケーションを開き、自分のユーザー名、メールアドレス、パスワードを登録する。
@@ -69,6 +71,15 @@ heroku config:set PAPERCLIP_SECRET=`heroku run rails secret -a $APP_NAME` -a $AP
 heroku config:set SECRET_KEY_BASE=`heroku run rails secret -a $APP_NAME` -a $APP_NAME
 heroku config:set OTP_SECRET=`heroku run rails secret -a $APP_NAME` -a $APP_NAME
 ```
+
+日次のタスクの登録
+
+```
+heroku addons:create scheduler -a $APP_NAME
+heroku addons:open scheduler -a $APP_NAME
+```
+
+開いたHeroku Schedulerのダッシュボードで、Add new jobをクリックし、`rake mastodon:daily`をDailyでSaveする。
 
 - [ ] シークレットのもっと良い取得方法
 
