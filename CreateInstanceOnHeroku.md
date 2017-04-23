@@ -287,6 +287,12 @@ git commit -m 'Obtain redis connection information from REDIS_URL'
 
 このレポジトリを新しく作ったアプリケーションにデプロイする。手元では、ブランチを作成してそこにpushし、GitHub syncでそのブランチからコードをデプロイしています。
 
+Streaming APIに新しく作ったアプリケーションを使うように設定する。
+
+```
+heroku config:set STREAMING_API_BASE_URL=https://$STREAMING_APP_NAME.herokuapp.com -a $APP_NAME
+```
+
 # 参考文献
 - https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Heroku-guide.md
 - https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Administration-guide.md
