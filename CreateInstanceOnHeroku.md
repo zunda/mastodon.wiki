@@ -1,4 +1,4 @@
-Heroku Buttonを使う手順、または、Heroku CLIを使う手順に従ってデプロイして、必要なら追加の設定もしてください。現在のところ[Streaming APIは動作しません](https://github.com/tootsuite/mastodon/issues/1119)。
+Heroku Buttonを使う手順、または、Heroku CLIを使う手順に従ってデプロイして、必要なら追加の設定もしてください。現在のところ[Streaming APIは動作しません](https://github.com/tootsuite/mastodon/issues/1119)。Streaming APIの有効化の項のように2つめのアプリケーションを作成することで対応できます。
 
 # Heroku Buttonを使う
 ## デプロイ
@@ -243,6 +243,27 @@ heroku certs:auto -a $APP_NAME
 heroku config:set LOCAL_HTTPS=true -a $APP_NAME
 heroku config:set LOCAL_DOMAIN=<インスタンスのFQDN> -a $APP_NAME
 ```
+
+## Streaming APIの有効化
+この項目は書きかけです
+
+Matdonではブラウザのリアルタイムに近い更新にNode.jsによって実装されているstreaming APIを利用します。上記で作成したアプリケーションではリクエストはRailsが処理しますので、streaming APIが利用できません。下記のように2つめのアプリケーションを作成してリクエストをそちらに送ることで対応できます。(ActionCableを使うようにコードを書き換えられればいいのかな？)
+
+```
+STREAMING_APP_NAME=<上記とは違う、希望のアプリ名>
+heroku create $STREAMING_APP_NAME
+heroku buildpacks:add heroku/nodejs -a $STREAMING_APP_NAME
+heroku addons:attach $APP_NAME::DATABASE --as DATABASE -a $STREAMING_APP_NAME
+heroku addons:attach $APP_NAME::REDIS --as REDIS -a $STREAMING_APP_NAME
+```
+
+Mastodonのコードのうち、Procfileを下記のように書き換えてデプロイする。
+
+```
+web: npm start
+```
+
+手元では、ブランチを作成してそこにpushし、GitHub syncでそのブランチからコードをデプロイしています。
 
 # 参考文献
 - https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Heroku-guide.md
