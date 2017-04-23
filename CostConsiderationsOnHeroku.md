@@ -1,4 +1,10 @@
+1アカウントインスタンス https://mastodon.zunda.ninja/ の運用経験から、どのような費用がかかるかまとめます。
+
 書きかけです
+
+## Dynos
+
+## Heroku Postgres
 
 ```
 #UTC	Rows	Size (MB)
@@ -21,3 +27,5 @@
 2017-04-15 05:28	94	9.5
 2017-04-15 01:28	0	0
 ```
+
+## Amazon S3
