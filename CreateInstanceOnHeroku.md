@@ -257,13 +257,28 @@ heroku addons:attach $APP_NAME::DATABASE --as DATABASE -a $STREAMING_APP_NAME
 heroku addons:attach $APP_NAME::REDIS --as REDIS -a $STREAMING_APP_NAME
 ```
 
-Mastodonのコードのうち、Procfileを下記のように書き換えてデプロイする。
+Mastodonのコードのうち、Procfileを下記のように書き換える。
 
 ```
 web: npm start
 ```
 
-手元では、ブランチを作成してそこにpushし、GitHub syncでそのブランチからコードをデプロイしています。
+`.profile.d/dataurl.sh`として下記の内容のファイルを作成して、レポジトリに加える。
+
+```
+# Obtain info from REDIS_URL
+export REDIS_HOST=`echo $REDIS_URL | cut -d: -f3 | cut -d@ -f2`
+export REDIS_PORT=`echo $REDIS_URL | cut -d: -f4`
+export REDIS_PASSWORD=`echo $REDIS_URL | cut -d: -f3 | cut -d@ -f1`
+```
+
+```
+chmod +x .profile.d/dataurl.sh
+git add .profile.d/dataurl.sh
+git commit -m 'Obtain redis connection information frmo REDIS_URL'
+```
+
+このレポジトリを新しく作ったアプリケーションにデプロイする。手元では、ブランチを作成してそこにpushし、GitHub syncでそのブランチからコードをデプロイしています。
 
 # 参考文献
 - https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Heroku-guide.md
