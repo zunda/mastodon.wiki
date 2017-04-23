@@ -245,8 +245,6 @@ heroku config:set LOCAL_DOMAIN=<インスタンスのFQDN> -a $APP_NAME
 ```
 
 ## Streaming APIの有効化
-この項目は書きかけです
-
 Matdonではブラウザのリアルタイムに近い更新にNode.jsによって実装されているstreaming APIを利用します。上記で作成したアプリケーションではリクエストはRailsが処理しますので、streaming APIが利用できません。下記のように2つめのアプリケーションを作成してリクエストをそちらに送ることで対応できます。(ActionCableを使うようにコードを書き換えられればいいのかな？)
 
 ```
@@ -257,10 +255,17 @@ heroku addons:attach $APP_NAME::DATABASE --as DATABASE -a $STREAMING_APP_NAME
 heroku addons:attach $APP_NAME::REDIS --as REDIS -a $STREAMING_APP_NAME
 ```
 
-Mastodonのコードのうち、Procfileを下記のように書き換える。
+Mastodonのコードのうち、Procfileを下記のように書き換えて、
 
 ```
 web: npm start
+```
+
+レポジトリに登録する。
+
+```
+git add Procfile
+git commit -m 'Start streaming service'
 ```
 
 `.profile.d/mastodon-nodejs-dataurl.sh`として下記の内容のファイルを作成して、
