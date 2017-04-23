@@ -275,7 +275,7 @@ export REDIS_PASSWORD=`echo $REDIS_URL | cut -d: -f3 | cut -d@ -f1`
 ```
 chmod +x .profile.d/dataurl.sh
 git add .profile.d/dataurl.sh
-git commit -m 'Obtain redis connection information frmo REDIS_URL'
+git commit -m 'Obtain redis connection information from REDIS_URL'
 ```
 
 このレポジトリを新しく作ったアプリケーションにデプロイする。手元では、ブランチを作成してそこにpushし、GitHub syncでそのブランチからコードをデプロイしています。
