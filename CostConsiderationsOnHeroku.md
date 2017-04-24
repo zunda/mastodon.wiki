@@ -10,7 +10,31 @@
 - 180インスタンスと接続されていて、
 います。
 
-## Dynos
+## Dynos: $7/月
+Mastodonはweb (Puma)、worker (Sidekiq)それぞれ1 dynoを割り当てるようにコードが書かれています。Herokuでの運用では、CPU負荷よりもメモリが主な制限になっているようですが、Pumaのプロセスあたりのスレッド数を5から3にすることで、PumaとSidekiqを1 dynoに詰め込むことができました。
+
+Web dynoは、デフォルトの[2プロセス×5スレッドでは、total memoryの使用量は最大320 MB程度](https://mastodon.zunda.ninja/@zundan/5119)でした。下記のコマンドでプロセスあたりの[スレッド数を3にすると、290 MB程度](https://mastodon.zunda.ninja/@zundan/7081)になりました。
+
+```
+heroku config:set MAX_THREADS=3
+```
+
+Worker dynoの[メモリ使用量は230 MB程度](https://mastodon.zunda.ninja/@zundan/5119)でした。
+
+というわけで、
+
+```
+heroku ps:scale web=1 worker=0
+```
+
+して、下記のような[Procfile](https://github.com/zunda/mastodon/blob/zunda-ninja-on-heroku/Procfile)で運用しています。
+
+```
+web: puma -C config/puma.rb & sidekiq -q default -q push -q pull -q mailers & wait
+release: rake db:migrate
+```
+
+なお、`release:`の行を書いておくと[デプロイのたびに実行してくれます](https://devcenter.heroku.com/articles/release-phase)。
 
 ## Heroku Postgres: $9/月
 HobbyプランのHeroku Postgresはデータの行数に制限があります。下記のプロットは運用を始めてから1週間ちょっとの間の行数の変化です。これより、しばらくの間はHobby-basicプランでの運用を続けることができそうです。
