@@ -54,6 +54,7 @@ HobbyプランのHeroku Postgresはデータの行数に制限があります。
 | Gets | 7,830 | 31,320 | 20,000 |
 | Storage | 0.05 GB | 0.20 GB | 5 GB |
 
-## メール
+## メール: 不要
+このアプリケーションにはメールAdd-onをつけましたが、[`rails mastodon:confirm_email`コマンドを使えばメールの受信は不要](CreateInstanceOnHeroku#%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E7%99%BB%E9%8C%B2)でした。
 
 ## アプリケーションログ
