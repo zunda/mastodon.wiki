@@ -35,6 +35,8 @@ release: rake db:migrate
 
 なお、`release:`の行を書いておくと[デプロイのたびに実行してくれます](https://devcenter.heroku.com/articles/release-phase)。
 
+[Stream API用のDyno](CreateInstanceOnHeroku#streaming-api%E3%81%AE%E6%9C%89%E5%8A%B9%E5%8C%96)はタイムラインを眺めている時のみ必要なので、Free dynoでオートスケールもどきしてみます。
+
 ## Heroku Postgres: $9/月
 HobbyプランのHeroku Postgresはデータの行数に制限があります。下記のプロットは運用を始めてから1週間ちょっとの間の行数の変化です。これより、しばらくの間はHobby-basicプランでの運用を続けることができそうです。
 
