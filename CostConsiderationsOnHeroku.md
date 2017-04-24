@@ -11,7 +11,7 @@
 います。
 
 ## Dyno: $7/月
-Mastodonはweb (Puma)、worker (Sidekiq)それぞれ1 dynoを割り当てるようにコードが書かれています。Herokuでは、CPU負荷よりもメモリが主な制限になっているようです。Pumaのプロセスあたりのスレッド数を5から3にすることで、PumaとSidekiqを1 dynoに詰め込むことができました。
+Mastodonはweb (Puma)、worker (Sidekiq)それぞれ1 dynoを割り当てるようにコードが書かれています。Herokuでは、CPU負荷よりもメモリが主な制限になっているようです。Pumaのプロセスあたりのスレッド数を5から3にすることで、PumaとSidekiqをメモリ512MBのdyno 1台に詰め込むことができました。
 
 Web dynoは、デフォルトの[2プロセス×5スレッドでは、total memoryの使用量は最大320 MB程度](https://mastodon.zunda.ninja/@zundan/5119)でした。下記のコマンドでプロセスあたりの[スレッド数を3にすると、290 MB程度](https://mastodon.zunda.ninja/@zundan/7081)になりました。
 
