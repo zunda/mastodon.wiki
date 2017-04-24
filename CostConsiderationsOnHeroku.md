@@ -5,6 +5,7 @@
 ## Dynos
 
 ## Heroku Postgres
+![plot](https://zundan-mastodon.s3.amazonaws.com/media_attachments/files/000/000/592/original/eb7ee29c9560f222.png)
 
 ```
 #UTC	Rows	Size (MB)
