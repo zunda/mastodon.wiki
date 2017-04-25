@@ -1,4 +1,4 @@
-1アカウントインスタンス https://mastodon.zunda.ninja/ の運用経験から、どのような費用がかかるかまとめてみました。
+1アカウントインスタンス https://mastodon.zunda.ninja/ のHerokuでの運用経験から、どのような費用がかかるかまとめてみました。
 
 執筆現在、このインスタンスは
 - 1アカウントが登録していて、
@@ -34,6 +34,8 @@ release: rake db:migrate
 ```
 
 なお、`release:`の行を書いておくと[デプロイのたびに実行してくれます](https://devcenter.heroku.com/articles/release-phase)。
+
+有料のDynoには[SSL証明書がついてきます](https://devcenter.heroku.com/articles/ssl)。ドメイン自体の費用はこの記事には含めていません。
 
 [Stream API用のDyno](CreateInstanceOnHeroku#streaming-api%E3%81%AE%E6%9C%89%E5%8A%B9%E5%8C%96)はタイムラインを眺めている時のみ必要なので、Free dynoでオートスケールもどきしてみます。
 
