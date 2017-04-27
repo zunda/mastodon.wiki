@@ -40,6 +40,7 @@ git push heroku master
 まずは更新をマージしてステージングにデプロイ。
 
 ```
+$ git checkout master
 $ git pull upstream
 $ git rebase upstream/master
 $ git rev-parse master
@@ -50,6 +51,27 @@ $ git push
 $ git checkout master
 $ git push
 ```
+
+あるいはリリース版をマージしてデプロイ。
+
+```
+$ git pull upstream
+$ git rev-parse v1.3
+010e4f2879fe2d31bc01c035d97888d78da7ac03
+$ git checkout zunda-ninja-on-heroku
+$ git merge v1.3
+$ git push
+```
+
+masterも進めておこう。
+
+```
+$ git checkout master
+$ git rebase upstream/master
+$ git push
+```
+
+
 
 次にステージングアプリをちょっと触って問題なさそうならプロダクションにプロモート。
 
