@@ -34,7 +34,28 @@ git push heroku master
 
 など。
 
+## GitHub syncを使っている場合
+手元ではPipelinesでステージングのアプケーションに`zunda-ninja-on-heroku`ブランチから自動デプロイするようにしてあります。
+
+まずは更新をマージしてステージングにデプロイ。
+
+```
+$ git pull upstream
+$ git rebase upstream/master
+$ git rev-parse master
+ebbbcfef1c805efbf0c6b80e4e9f1d7bcddba2ba
+$ git checkout zunda-ninja-on-heroku
+$ git merge master
+$ git push
+$ git checkout master
+$ git push
+```
+
+次にステージングアプリをちょっと触って問題なさそうならプロダクションにプロモート。
+
 # データベースをmigrateする
+`Procfile`の`release:`の行で`rake db:migrate`するようにすればこの作業は不要です。
+
 ```
 heroku run rake db:migrate -a $APP_NAME
 heroku ps:restart -a $APP_NAME
