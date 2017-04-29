@@ -15,19 +15,31 @@ heroku maintenance:on -a $APP_NAME
 ```
 
 ## DNSの更新
-この段階で新しいインスタンスにDNSレコードを向けられるだろうか
+- [ ] 別のホストに移す場合、この段階で新しいインスタンスにDNSレコードを向けられるだろうか
 
 ## リモートへの購読停止依頼
 - [ ] できる？必要ある？
 
 ## バックグラウンドのタスクの停止を待つ
+下記の様なコマンドを実行してアプリケーションログを観察します。
+
 ```
 heroku logs -t -a $APP_NAME
 ```
+
+下記のようなSidekiqからのログが追加されなくなるまで待ちます。
+
+```
+2017-04-29T22:02:35.388915+00:00 app[web.1]: 17 TID-ovde969jk ProcessingWorker JID-f40380cbd9556aebbbfcd29e INFO: start
+2017-04-29T22:02:35.395322+00:00 app[web.1]: 17 TID-ovdegppuw RemoteProfileUpdateWorker JID-e25247348cb93ce5921843a0 INFO: start
+2017-04-29T22:02:35.396745+00:00 app[web.1]: 17 TID-ovde969jk ProcessingWorker JID-f40380cbd9556aebbbfcd29e INFO: done: 0.008 sec
+2017-04-29T22:02:35.413290+00:00 app[web.1]: 17 TID-ovdegppuw RemoteProfileUpdateWorker JID-e25247348cb93ce5921843a0 INFO: done: 0.018 sec
+```
+
 - [ ] `heroku redis:cli -a $APP_NAME`で残りのキューの数がわかるかな？
 
 ## データベースのバックアップ
-https://devcenter.heroku.com/articles/heroku-postgres-import-export#export
+これでデータベースの内容に矛盾がなくなったはずです。必要なら、[データベースの内容を手元に取得](https://devcenter.heroku.com/articles/heroku-postgres-import-export#export)しておきます。
 
 ```
 heroku pg:backups:capture -a $APP_NAME
