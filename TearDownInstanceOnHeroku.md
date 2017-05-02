@@ -53,5 +53,26 @@ pg_restore --verbose --clean --no-acl --no-owner -h localhost -U myuser -d mydb 
 ```
 
 ## 後片付け
-- Dynoのスケールダウン
-- 有料add-onの廃棄
+今後Mastdonインスタンスとして運用する可能性がまったくなければ、アプリケーションを廃棄してしまうのが手軽です。下記のコマンドでadd-onもまとめて廃棄できます。
+
+```
+heroku apps:destroy -a $APP_NAME
+```
+
+将来復活させる可能性がある場合には、費用がかからないようにして保管しておくのが良さそうです。Dynoは0にスケールダウンすることで費用がかからなくなります。この作業をした月の分は、dynoが稼働していた時間に比例して費用がかかります。
+
+```
+heroku ps:scale web=0 worker=0 -a $APP_NAME
+```
+
+Dynoが稼働していなくても有料のadd-onの費用は発生します。とりあえずは廃棄して、復活させる時に再度生成する必要があります。
+
+```
+heroku add-ons:destroy heroku-postgres:hobby-basic -a $APP_NAME
+```
+
+など。下記のコマンドで、有料のadd-onが残っていないか、Price欄を確認してみてください。
+
+```
+heroku add-ons -a $APP_NAME
+```
