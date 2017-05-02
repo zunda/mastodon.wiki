@@ -17,6 +17,13 @@ heroku maintenance:on -a $APP_NAME
 ## DNSの更新
 - [ ] 別のホストに移す場合、この段階で新しいインスタンスにDNSレコードを向けられるだろうか
 
+## メディアファイルの削除
+メディアファイルを保管しておく場合には、下記のコマンドで[トゥートに関連付けられていないファイルを削除する](https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Maintenance-Tasks.md)ことによって容量を節約できるかもしれません。
+
+```
+heroku run rake mastodon:media:clear
+```
+
 ## リモートへの購読停止依頼
 - [ ] できる？必要ある？
 
@@ -76,3 +83,5 @@ heroku add-ons:destroy heroku-postgres:hobby-basic -a $APP_NAME
 ```
 heroku add-ons -a $APP_NAME
 ```
+
+必要ならS3等に保管してあるメディアファイルのバックアップや削除をします。
