@@ -65,7 +65,7 @@ heroku apps:destroy -a $APP_NAME
 heroku ps:scale web=0 worker=0 -a $APP_NAME
 ```
 
-Dynoが稼働していなくても有料のadd-onの費用は発生します。とりあえずは廃棄して、復活させる時に再度生成する必要があります。
+Dynoが稼働していなくても有料のadd-onの費用は発生します。とりあえずは廃棄して、復活させる時に再度生成する必要があります。Dynoと同様、add-onを廃棄した月には、廃棄するまでの時間に比例して費用がかかります。
 
 ```
 heroku add-ons:destroy heroku-postgres:hobby-basic -a $APP_NAME
