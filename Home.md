@@ -1,4 +1,4 @@
-Welcome to the mastodon wiki on zunda's clone!
+HerokuでMastodonの (1アカウント) インスタンスを運用する場合の手順などについてまとめてあります。
 
 - [HerokuでMastodonインスタンスを作成する](CreateInstanceOnHeroku)
 - [HerokuのMastodonインスタンスを更新する](UpgradeInstanceOnHeroku)
