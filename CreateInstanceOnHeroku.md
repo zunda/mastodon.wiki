@@ -11,7 +11,7 @@ https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Heroku-g
 
 Manage appボタンからダッシュボードを開き、Dyno formationからConfigure Dynosをたどり、worker dynoをONにする。
 
-Manage appボタンからダッシュボードを開き、Installed add-onsからConfigure add-onsをたどり、Add-ons欄の検索窓に`Heroku Scheduler`とタイプしてProvisionし、リストに追加されたHeroku Schedulerをクリックし、開いたHeroku Schedulerのダッシュボードで、Add new jobをクリックし、`rake mastodon:daily`をDailyでSaveする。
+([v1.3.3](https://github.com/tootsuite/mastodon/releases/tag/v1.3.3)以降ではこの作業は必要ありません) Manage appボタンからダッシュボードを開き、Installed add-onsからConfigure add-onsをたどり、Add-ons欄の検索窓に`Heroku Scheduler`とタイプしてProvisionし、リストに追加されたHeroku Schedulerをクリックし、開いたHeroku Schedulerのダッシュボードで、Add new jobをクリックし、`rake mastodon:daily`をDailyでSaveする。
 
 ## ユーザー登録
 デプロイできたら、Viewボタンを押してアプリケーションを開き、自分のユーザー名、メールアドレス、パスワードを登録する。
