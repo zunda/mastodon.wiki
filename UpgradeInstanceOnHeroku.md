@@ -34,7 +34,7 @@ git pull
 git push heroku v1.3.3:master
 ```
 
-などとして、`v1.3.1`タグを`heroku`リモートの`master` (アプリケーションのコード置き場) にアップロードできます。
+などとして、`v1.3.3`タグを`heroku`リモートの`master` (アプリケーションのコード置き場) にアップロードできます。
 
 また、下記の様にPipelinesを使うと作業を省力化できます。
 
@@ -52,12 +52,12 @@ git pull
 git push heroku v1.3.3:master
 ```
 
-などとして、`v1.3.1`タグを`heroku`リモートの`master` (アプリケーションのコード置き場) にアップロードできます。
+などとして、`v1.3.3`タグを`heroku`リモートの`master` (アプリケーションのコード置き場) にアップロードできます。
 
 また、下記の様にPipelinesを使うと作業を省力化できます。
 
 ## Pipelinesを使っている場合
-手元では[Pipelines](https://devcenter.heroku.com/articles/pipelines)でステージングのアプケーションに`zunda-ninja-on-heroku`ブランチから自動デプロイするようにしてあります。
+手元では[Pipelines](https://devcenter.heroku.com/articles/pipelines)でステージングのアプケーションに`zunda-ninja-on-heroku`ブランチから自動デプロイするようにしてあります。データベースのmigratinのために、下記のRelease Phaseも利用しましょう。
 
 まずは更新をマージしてステージングにデプロイ。
 
@@ -98,7 +98,7 @@ $ git push
 次にステージングアプリをちょっと触って問題なさそうならプロダクションにプロモート。
 
 # データベースをmigrateする
-`Procfile`の`release:`の行で`rake db:migrate`するようにすればこの作業は不要です。
+[Release Phase](https://devcenter.heroku.com/articles/release-phase)を利用して`Procfile`の`release:`の行で`rake db:migrate`するようにすればこの作業は不要です。
 
 ```
 heroku run rake db:migrate -a $APP_NAME
