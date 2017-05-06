@@ -72,7 +72,7 @@ heroku config:set SECRET_KEY_BASE=`heroku run rails secret -a $APP_NAME` -a $APP
 heroku config:set OTP_SECRET=`heroku run rails secret -a $APP_NAME` -a $APP_NAME
 ```
 
-日次のタスクの登録
+日次のタスクの登録 ([v1.3.3](https://github.com/tootsuite/mastodon/releases/tag/v1.3.3)以降ではこの作業は必要ありません) 
 
 ```
 heroku addons:create scheduler -a $APP_NAME
