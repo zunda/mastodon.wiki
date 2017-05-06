@@ -17,7 +17,26 @@ Standard以上のHeroku Postgresでは`pg:copy`よりも[Follower changeover](ht
 Heroku Buttonを使った場合、あるいは、Heroku CLIを使った場合の手順のどちらかコードを更新した後、データベースをmigrateします。
 
 ## Heroku Buttonを使った場合
-- [ ] そのうち
+Heroku Buttonでアプリケーションを作成した場合にはそのままではコードを更新することができません。
+
+Heroku CLIを使った場合と同様、`git push heroku master`コマンドでコードを更新する場合には、
+
+```
+git clone https://github.com/tootsuite/mastodon.git
+cd mastodon
+heroku git:remote -a $APP_NAME
+```
+
+することでcloneしたレポジトリに`heroku`リモートが追加されます。
+
+```
+git pull
+git push heroku v1.3.3:master
+```
+
+などとして、`v1.3.1`タグを`heroku`リモートの`master` (アプリケーションのコード置き場) にアップロードできます。
+
+また、下記の様にPipelinesを使うと作業を省力化できます。
 
 ## Heroku CLIを使った場合
 
@@ -28,14 +47,17 @@ git clone https://github.com/tootsuite/mastodon.git
 した場合、
 
 ```
+cd mastodon
 git pull
-git push heroku master
+git push heroku v1.3.3:master
 ```
 
-など。
+などとして、`v1.3.1`タグを`heroku`リモートの`master` (アプリケーションのコード置き場) にアップロードできます。
 
-## GitHub syncを使っている場合
-手元ではPipelinesでステージングのアプケーションに`zunda-ninja-on-heroku`ブランチから自動デプロイするようにしてあります。
+また、下記の様にPipelinesを使うと作業を省力化できます。
+
+## Pipelinesを使っている場合
+手元では[Pipelines](https://devcenter.heroku.com/articles/pipelines)でステージングのアプケーションに`zunda-ninja-on-heroku`ブランチから自動デプロイするようにしてあります。
 
 まずは更新をマージしてステージングにデプロイ。
 
