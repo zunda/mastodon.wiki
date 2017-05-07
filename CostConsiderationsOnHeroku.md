@@ -29,7 +29,7 @@ heroku ps:scale web=1 worker=0
 して、下記のような[Procfile](https://github.com/zunda/mastodon/blob/zunda-ninja-on-heroku/Procfile)で1 dynoに詰めて運用しています。
 
 ```
-web: puma -C config/puma.rb & sidekiq -q default -q push -q pull -q mailers & wait
+web: puma -C config/puma.rb & sidekiq & wait
 release: rake db:migrate
 ```
 
