@@ -26,6 +26,7 @@ heroku run rake mastodon:media:clear
 
 ## リモートへの購読停止依頼
 - [ ] できる？必要ある？
+- [410 Goneを返す](https://mstdn.jp/users/otsune/updates/4031716)ようにできると良さそう
 
 ## バックグラウンドのタスクの停止を待つ
 下記の様なコマンドを実行してアプリケーションログを観察します。
