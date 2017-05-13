@@ -257,12 +257,6 @@ heroku addons:attach $APP_NAME::DATABASE --as DATABASE -a $STREAMING_APP_NAME
 heroku addons:attach $APP_NAME::REDIS --as REDIS -a $STREAMING_APP_NAME
 ```
 
-Config var
-
-```
-heroku config:set NODE_ENV=production -a $STREAMING_APP_NAME
-```
-
 - [ ] R14をなんとかする
 
 Mastodonのコードのうち、Procfileを下記のように書き換えて、
