@@ -257,7 +257,12 @@ heroku addons:attach $APP_NAME::DATABASE --as DATABASE -a $STREAMING_APP_NAME
 heroku addons:attach $APP_NAME::REDIS --as REDIS -a $STREAMING_APP_NAME
 ```
 
-- [ ] R14をなんとかする
+`streaming/index.js`で検出されたCPU数に基づくデフォルトの並列度 7ではFree dynoの512 MBのメモリでは若干足りないようです。ここでは5まで減らしてみます:
+
+```
+heroku config:set STREAMING_CLUSTER_NUM=5 -a $STREAMING_APP_NAME
+```
+
 
 Mastodonのコードのうち、Procfileを下記のように書き換えて、
 
