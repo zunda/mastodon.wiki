@@ -301,7 +301,7 @@ git commit -m 'Obtain redis connection information from DATABASE_URL and REDIS_U
 Streaming APIに新しく作ったアプリケーションを使うように設定する。
 
 ```
-heroku config:set STREAMING_API_BASE_URL=https://$STREAMING_APP_NAME.herokuapp.com -a $APP_NAME
+heroku config:set STREAMING_API_BASE_URL=wss://$STREAMING_APP_NAME.herokuapp.com -a $APP_NAME
 ```
 
 # 参考文献
