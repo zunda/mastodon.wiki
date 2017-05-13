@@ -261,8 +261,9 @@ Config var
 
 ```
 heroku config:set NODE_ENV=production -a $STREAMING_APP_NAME
-heroku config:set TREAMING_CLUSTER_NUM=5 -a $STREAMING_APP_NAME
 ```
+
+- [ ] R14をなんとかする
 
 Mastodonのコードのうち、Procfileを下記のように書き換えて、
 
