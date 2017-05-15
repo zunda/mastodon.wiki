@@ -36,6 +36,7 @@ heroku run rails mastodon:make_admin USERNAME=<ユーザー名> -a <アプリ名
 ```
 APP_NAME=<希望のアプリ名>
 heroku create $APP_NAME
+heroku buildpacks:add https://github.com/heroku/heroku-buildpack-apt # v1.3.3かそれ以前ではこの行は不要
 heroku buildpacks:add heroku/nodejs -a $APP_NAME
 heroku buildpacks:add heroku/ruby -a $APP_NAME
 heroku addons:create heroku-postgresql -a $APP_NAME
