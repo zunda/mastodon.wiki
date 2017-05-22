@@ -24,6 +24,17 @@ Manage appボタンからダッシュボードを開き、Dyno formationからCo
 heroku run rails mastodon:confirm_email USER_EMAIL=<メールアドレス> -a <アプリ名>
 ```
 
+(未確認) [Railsコンソールを使ってユーザー登録する](https://github.com/tootsuite/documentation/blob/70bddee7d301e125447630e2b387d4f4abd3d813/Running-Mastodon/Administration-guide.md#creating-users-while-registration-is-closed)
+
+```
+heroku run bundle exec rails c -a $APP_NAME
+account = Account.create!(username: 'ユーザー名')
+user = User.create!(email: 'メールアドレス', password: 'パスワード', account: account)
+user.confirm
+account.save!
+user.save!
+```
+
 自分を管理者にする
 
 ```
@@ -99,6 +110,16 @@ heroku ps:scale web=1 worker=1 -a $APP_NAME
 
 ```
 heroku run rails mastodon:confirm_email USER_EMAIL=<メールアドレス> -a $APP_NAME
+```
+(未確認) [Railsコンソールを使ってユーザー登録する](https://github.com/tootsuite/documentation/blob/70bddee7d301e125447630e2b387d4f4abd3d813/Running-Mastodon/Administration-guide.md#creating-users-while-registration-is-closed)
+
+```
+heroku run bundle exec rails c -a $APP_NAME
+account = Account.create!(username: 'ユーザー名')
+user = User.create!(email: 'メールアドレス', password: 'パスワード', account: account)
+user.confirm
+account.save!
+user.save!
 ```
 
 自分を管理者にする
