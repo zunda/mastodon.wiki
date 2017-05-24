@@ -93,9 +93,12 @@ $ git rebase upstream/master
 $ git push
 ```
 
-
-
 次にステージングアプリをちょっと触って問題なさそうならプロダクションにプロモート。
+
+## 脆弱性の発見されたaptパッケージを更新する
+v1.4からはslug内に、アプリケーションの動作に必要なaptパッケージを持つようになりました。これらのパッケージに脆弱性が発見されてパッケージが更新された場合には、slug内のパッケージも更新が必要です。上記の手順でアプリケーションをデプロイしてください。
+
+- [ ] slug内のパッケージとバージョンを知る方法
 
 # データベースをmigrateする
 [Release Phase](https://devcenter.heroku.com/articles/release-phase)を利用して`Procfile`の`release:`の行で`rake db:migrate`するようにすればこの作業は不要です。
