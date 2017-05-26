@@ -95,6 +95,13 @@ $ git push
 
 次にステージングアプリをちょっと触って問題なさそうならプロダクションにプロモート。
 
+Slugが大きくなりすぎて、`Warning: Your slug size exceeds our soft limit (360 MB) which may affect boot time.`などと警告が出た場合にはビルドキャッシュを消去しておくのがおすすめです。次のデプロイではslugが少し小さくなります。
+
+```
+$ heroku plugins:install heroku-repo
+$ heroku repo:purge_cache -a $APP_NAME
+```
+
 ## 脆弱性の発見されたaptパッケージを更新する
 v1.4からはslug内に、アプリケーションの動作に必要なaptパッケージを持つようになりました。これらのパッケージに脆弱性が発見されてパッケージが更新された場合には、slug内のパッケージも更新が必要です。上記の手順でアプリケーションをデプロイしてください。
 
