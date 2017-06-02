@@ -1,11 +1,12 @@
 1アカウントインスタンス https://mastodon.zunda.ninja/ のHerokuでの運用経験から、どのような費用がかかるかまとめてみました。
+合計$16.05/月程度となりました。
 
-執筆現在、このインスタンスは
+2017年6月1日の執筆現在、このインスタンスは
 - 1アカウントが登録していて、
-  - 61アカウントをフォローし、
-  - 127アカウントからフォローされ、
-  - 169ステータスの投稿があり、
-- 180インスタンスと接続されていて、
+  - 115アカウントをフォローし、
+  - 198アカウントからフォローされ、
+  - 1057ステータスの投稿があり、
+- 457インスタンスと接続されていて、
 
 います。
 
@@ -47,14 +48,21 @@ HobbyプランのHeroku Postgresはデータの行数に制限があります。
 
 ![plot](https://zundan-mastodon.s3.amazonaws.com/media_attachments/files/000/000/592/original/eb7ee29c9560f222.png)
 
-## Amazon S3: ちょっとかかりそう
-1週間強で下記のような使用量となりました。PutsとGetsは無料枠を超えそうです。
+## Amazon S3: $0.05 (無料期間内)
+2017年5月分は下記のような使用量となりました。
+無料枠がなくなったらどうなるのかな？
 
-| 項目 | 実績使用量 | 実績使用量の4倍 | 月当たり無料枠 |
-|---|--:|--:|--:|
-| Puts | 2,000 | 8,000 | 2,000 |
-| Gets | 7,830 | 31,320 | 20,000 |
-| Storage | 0.05 GB | 0.20 GB | 5 GB |
+| 項目 | 実績使用量 | 料金 |
+|---|---|---|
+| Data transfer | --- | --- |
+| AWS USE1-CAN1-AWS-Out-Bytes | 0.000181 GB | $0.01 |
+| AWS USE1-EUC1-AWS-Out-Bytes | 0.000241 GB | $0.00 |
+| AWS USE1-USW2-AWS-Out-Bytes | 0.021 GB | $0.00 |
+| Bandwidth in per month | 0.0000003 GB | $0.00 |
+| Bandwidth out under the montly global free tier | 1.087 GB | $0.00 |
+| S3 Requests | --- | --- |
+| $0.00/req PUT, COPY, POST, or LIST | 2,000 | $0.00 |
+| $0.005/req PUT, COPY, POST, or LIST | 8,832 | $0.04 |
 
 ## メール: 不要
 このアプリケーションにはメールAdd-onをつけましたが、[`rails mastodon:confirm_email`コマンドを使えばメールの受信は不要](CreateInstanceOnHeroku#%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E7%99%BB%E9%8C%B2)でした。
