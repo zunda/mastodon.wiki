@@ -114,3 +114,18 @@ v1.4からはslug内に、アプリケーションの動作に必要なaptパッ
 heroku run rake db:migrate -a $APP_NAME
 heroku ps:restart -a $APP_NAME
 ```
+
+v1.4.1からv1.4.2の間に、外部キーが導入されてmigrationが失敗するようになりました:
+
+```
+StandardError: An error has occurred, this and all later migrations canceled: 
+PG::ForeignKeyViolation: ERROR:  insert or update on table "statuses" violates foreign key constraint "fk_rails_94a6f70399" 
+```
+
+この場合は、下記のようにまず外部キーを用意してからmigrateしましょう。Release Phaseを有効にしている場合には、migrationが失敗することでこのrakeタスクがデプロイできていない可能性があるので、一度Release Phaaseを無効にした (例えば`release:`の行をコメントアウトした) コードをデプロイして外部キーを用意する必要があります。
+
+```
+heroku run rake mastodon:maintenance:prepare_for_foreign_keys -a $APP_NAME
+heroku run rake db:migrate -a $APP_NAME
+heroku ps:restart -a $APP_NAME
+```
