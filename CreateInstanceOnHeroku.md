@@ -1,6 +1,6 @@
 [Heroku](https://www.heroku.com/)にクレジットカードを登録してあるアカウントを持っている場合の手順をまとめてみます。
 
-Heroku Buttonを使う手順、または、Heroku CLIを使う手順に従ってデプロイして、必要なら追加の設定もしてください。S3の設定をしないとdynoの再起動とともにメディアファイルが消えてしまいます。メディアファイルのURLの変更は不可能に近いこともあり、継続して運用する見込みならインスタンスの存在を広く知らせる前にファイルストアの設定をしておいた方が良さそうです。なお、現在のところ[アプリケーション1つではStreaming APIは動作しません](https://github.com/tootsuite/mastodon/issues/1119)。下記のStreaming APIの有効化の項のように2つめのアプリケーションを作成することで対応できます。
+Heroku Buttonを使う手順、または、Heroku CLIを使う手順に従ってデプロイして、必要なら追加の設定もしてください。S3の設定をしないとdynoの再起動とともにメディアファイルが消えてしまいます。継続して運用する見込みならインスタンスの存在を広く知らせる前にファイルストアの設定をしておいた方が良さそうです。なお、現在のところ[アプリケーション1つではStreaming APIは動作しません](https://github.com/tootsuite/mastodon/issues/1119)。下記のStreaming APIの有効化の項のように2つめのアプリケーションを作成することで対応できます。
 
 # Heroku Buttonを使う
 ## デプロイ
@@ -12,8 +12,6 @@ https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Heroku-g
 変更して、Deployボタンを押す。
 
 Manage appボタンからダッシュボードを開き、Dyno formationからConfigure Dynosをたどり、worker dynoをONにする。
-
-([v1.3.3](https://github.com/tootsuite/mastodon/releases/tag/v1.3.3)以降ではこの作業は必要ありません) Manage appボタンからダッシュボードを開き、Installed add-onsからConfigure add-onsをたどり、Add-ons欄の検索窓に`Heroku Scheduler`とタイプしてProvisionし、リストに追加されたHeroku Schedulerをクリックし、開いたHeroku Schedulerのダッシュボードで、Add new jobをクリックし、`rake mastodon:daily`をDailyでSaveする。
 
 ## ユーザー登録
 デプロイできたら、Viewボタンを押してアプリケーションを開き、自分のユーザー名、メールアドレス、パスワードを登録する。
@@ -85,15 +83,6 @@ heroku config:set PAPERCLIP_SECRET=`heroku run rails secret -a $APP_NAME` -a $AP
 heroku config:set SECRET_KEY_BASE=`heroku run rails secret -a $APP_NAME` -a $APP_NAME
 heroku config:set OTP_SECRET=`heroku run rails secret -a $APP_NAME` -a $APP_NAME
 ```
-
-日次のタスクの登録 ([v1.3.3](https://github.com/tootsuite/mastodon/releases/tag/v1.3.3)以降ではこの作業は必要ありません) 
-
-```
-heroku addons:create scheduler -a $APP_NAME
-heroku addons:open scheduler -a $APP_NAME
-```
-
-開いたHeroku Schedulerのダッシュボードで、Add new jobをクリックし、`rake mastodon:daily`をDailyでSaveする。
 
 - [ ] シークレットのもっと良い取得方法
 
@@ -302,7 +291,7 @@ git add Procfile
 git commit -m 'Start streaming service'
 ```
 
-`.profile.d/mastodon-nodejs-dataurl.sh`として下記の内容のファイルを作成して、
+`.profile.d/mastodon-nodejs-dataurl.sh`として下記の内容のファイル (Private Spacesでは動作しません) を作成して、
 
 ```
 # Obtain info from DATABASE_URL
