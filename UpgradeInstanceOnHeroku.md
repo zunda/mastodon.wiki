@@ -107,6 +107,27 @@ v1.4からはslug内に、アプリケーションの動作に必要なaptパッ
 
 - [ ] slug内のパッケージとバージョンを知る方法
 
+## NameError: uninitialized constant ActiveModel::Type::Text
+コードの更新後Puma/Railsのログに下記のようなエラーが見られた場合には、[Railsの更新](https://github.com/tootsuite/mastodon/pull/3121)でキャッシュが非互換になっているのが原因のようです。
+
+```
+method=GET path=/api/v1/timelines/public format=*/* controller=Api::V1::Timelines::PublicController action=show status=500 error='NameError: uninitialized constant ActiveModel::Type::Text'
+
+application_controller.rb:76:in `cache_collection'
+api/v1/timelines/public_controller.rb:22:in `cached_public_statuses'
+api/v1/timelines/public_controller.rb:16:in `load_statuses'
+api/v1/timelines/public_controller.rb:9:in `show'
+  :
+```
+
+しばらく待つか、下記のようなコマンドでキャッシュをクリアすることで解消します。
+
+```
+$ heroku run rails c -a $APP_NAME
+irb(main):001:0> Rails.cache.clear
+=> nil
+```
+
 # データベースをmigrateする
 [Release Phase](https://devcenter.heroku.com/articles/release-phase)を利用して`Procfile`の`release:`の行で`rake db:migrate`するようにすればこの作業は不要です。
 
