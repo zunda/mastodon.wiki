@@ -203,6 +203,8 @@ $ heroku config:set S3_HOSTNAME=s3.amazonaws.com -a $APP_NAME
 
 ここまででアイコンやメディアファイルがS3に保存されるようになったはずです。Mastodonから何かアップロードし、AWSのS3のコンソールから確認してみてください。
 
+[Pipelines](https://devcenter.heroku.com/articles/pipelines)を使う場合には、slugをビルドするアプリケーションでは`S3_ENABLED`を`false`にしておくと、precompileされたassetはアプリケーションから、稼働中にアップロードされたファイルはS3から利用するようになります。
+
 [Bucketterアドオン](https://elements.heroku.com/addons/bucketeer)が利用できるかもしれません。$5/月から。
 
 ## メールの設定
