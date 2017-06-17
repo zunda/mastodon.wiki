@@ -48,6 +48,16 @@ HobbyプランのHeroku Postgresはデータの行数に制限があります。
 
 ![plot](https://zundan-mastodon.s3.amazonaws.com/media_attachments/files/000/000/592/original/eb7ee29c9560f222.png)
 
+## Heroku Reids: 無料
+Hobby DevプランのHeroku Redisには同時接続数が20以内という制限があります(Heroku PostgresのHobbyプランでも同様です)。Puma、Sidekiq、npmをデフォルトのプロセス・スレッド数で稼働させると若干足りないので、下記のようにしてあります。
+
+| 項目 | 設定箇所 | 内容 |
+|---|---|--:|
+| Puma worker(プロセス)数 | ` config/puma.rb`デフォルト | 2 |
+| Puma スレッド数 | ` config/puma.rb`デフォルト | 5 |
+| Sidekiq スレッド数 | `Procfile`で`sidekiq -c ${SIDEKIQ_THREADS:-5}`として`SIDEKIQ_THREADS`で | 2 |
+| npm worker数 | デフォルト | 5 |
+
 ## Amazon S3: $0.05 (無料期間内)
 2017年5月分は下記のような使用量となりました。
 無料枠がなくなったらどうなるのかな？
