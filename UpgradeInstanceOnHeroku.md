@@ -128,6 +128,9 @@ irb(main):001:0> Rails.cache.clear
 => nil
 ```
 
+## 401 Access Token is Invalid
+ログインしたまま1.4.7へ更新するとHomeやNotificationsの閲覧時に上記のようなエラーダイアログが表示されます。一度ログアウトして再度ログインすることで解消できます。
+
 # データベースをmigrateする
 [Release Phase](https://devcenter.heroku.com/articles/release-phase)を利用して`Procfile`の`release:`の行で`rake db:migrate`するようにすればこの作業は不要です。
 
