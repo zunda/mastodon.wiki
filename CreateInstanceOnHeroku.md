@@ -8,6 +8,7 @@ https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Heroku-g
 - `App Name`を希望のアプリ名に
 - `S3_ENABLED`を`false`に
 - `LOCAL_DOMAIN`を`<アプリ名>.herokuapp.com`に
+- `SMTP_FROM_ADDRESS`を`notifications@localhost`に
 
 変更して、Deployボタンを押す。
 
@@ -52,6 +53,7 @@ heroku buildpacks:add heroku/nodejs -a $APP_NAME
 heroku buildpacks:add heroku/ruby -a $APP_NAME
 heroku addons:create heroku-postgresql -a $APP_NAME
 heroku addons:create heroku-redis -a $APP_NAME
+heroku config:set SMTP_FROM_ADDRESS=notifications@localhost -a $APP_NAME
 ```
 
 PapertrailかLogentriesなども付けておくとよい。
