@@ -88,6 +88,11 @@ heroku config:set OTP_SECRET=`heroku run rails secret -a $APP_NAME` -a $APP_NAME
 
 - [ ] シークレットのもっと良い取得方法
 
+Web Push notificationsを利用する場合には、下記の手順で`VAPID_PRIVATE_KEY`と`VAPID_PUBLIC_KEY`も設定する (1.5.0から):
+```
+heroku config:set `heroku run rake mastodon:webpush:generate_vapid_key -a $APP_NAME` -a $APP_NAME
+```
+
 ## ユーザー登録
 Dynoをスケールする
 
