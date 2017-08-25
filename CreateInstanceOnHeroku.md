@@ -214,6 +214,67 @@ $ heroku config:set S3_HOSTNAME=s3.amazonaws.com -a $APP_NAME
 
 [Bucketterアドオン](https://elements.heroku.com/addons/bucketeer)が利用できるかもしれません。$5/月から。
 
+## ソースコードへのリンク
+(1.5.1の次のリリース以降)
+
+MastodonはAGPLでライセンスされているので、利用者の求めがあればソースコードを提供する必要があります。コードにインスタンス独自の改修をしている場合には、公開レポジトリへのリンクを公開しておくと良いかもしれません。下記のようなイニシャライザを例えば`config/initializer/source.rb`として追加しておくことで、`/about`や`/about/more`で閲覧できるページ下部の「ソースコード」へのリンクが指定したものになります。
+
+```
+# frozen_string_literal: true
+module Mastodon
+  module Version
+    module_function
+    def source_base_url
+      'https://github.com/ユーザー名/mastodon'
+    end
+  end
+end
+```
+
+デプロイ時のコミットハッシュも記録しておく場合には、下記のようなrakeタスクを例えば`lib/tasks/version.rake`として置いておくことで、デプロイ中にイニシャライザを追加できます。
+
+```
+namespace :source do
+  desc 'Record source version'
+  task :version do
+    hash = ENV['SOURCE_VERSION']  # available on Heroku while build
+    if hash.blank?
+      begin
+        hash = `git show --pretty=%H 2>/dev/null`.strip
+        # ignore the error: fatal: Not a git repository
+      rescue Errno::ENOENT  # git command is not available
+      end
+    end
+    unless hash.blank?
+      hash_abb = hash[0..7]
+      mastodon_version_to_s = Mastodon::Version.to_s
+      File.open('config/initializers/version.rb', 'w') do |f|
+        f.write <<~_TEMPLATE
+          # frozen_string_literal: true
+          module Mastodon
+            module Version
+              module_function
+
+              def to_s
+                "#{mastodon_version_to_s} at #{hash_abb}"
+              end
+              def source_base_url
+                'https://github.com/ユーザー名/mastodon'
+              end
+              def source_tag
+                "#{hash}"
+              end
+            end
+          end
+        _TEMPLATE
+      end
+    end
+  end
+end
+
+task 'assets:precompile' => ['source:version']
+```
+
 ## メールの設定
 `rails mastodon:confirm_email`コマンドを使う場合にはこの作業は不要です。
 
