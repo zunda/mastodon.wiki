@@ -215,7 +215,7 @@ $ heroku config:set S3_HOSTNAME=s3.amazonaws.com -a $APP_NAME
 [Bucketterアドオン](https://elements.heroku.com/addons/bucketeer)が利用できるかもしれません。$5/月から。
 
 ## ソースコードへのリンク
-(1.5.1の次のリリース以降)
+(1.6.0以降)
 
 MastodonはAGPLでライセンスされているので、利用者の求めがあればソースコードを提供する必要があります。コードにインスタンス独自の改修をしている場合には、公開レポジトリへのリンクを公開しておくと良いかもしれません。下記のようなイニシャライザを例えば`config/initializer/source.rb`として追加しておくことで、`/about`や`/about/more`で閲覧できるページ下部の「ソースコード」へのリンクが指定したものになります。
 
