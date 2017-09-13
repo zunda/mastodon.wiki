@@ -2,47 +2,7 @@
 
 Heroku Buttonを使う手順、または、Heroku CLIを使う手順に従ってデプロイして、必要なら追加の設定もしてください。S3の設定をしないとdynoの再起動とともにメディアファイルが消えてしまいます。継続して運用する見込みならインスタンスの存在を広く知らせる前にファイルストアの設定をしておいた方が良さそうです。なお、現在のところ[アプリケーション1つではStreaming APIは動作しません](https://github.com/tootsuite/mastodon/issues/1119)。下記のStreaming APIの有効化の項のように2つめのアプリケーションを作成することで対応できます。
 
-# Heroku Buttonを使う
-## デプロイ
-https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Heroku-guide.md のHeroku Buttonを押し、
-- `App Name`を希望のアプリ名に
-- `S3_ENABLED`を`false`に
-- `LOCAL_DOMAIN`を`<アプリ名>.herokuapp.com`に
-- `SMTP_FROM_ADDRESS`を`notifications@localhost`に
-
-変更して、Deployボタンを押す。
-
-Manage appボタンからダッシュボードを開き、Dyno formationからConfigure Dynosをたどり、worker dynoをONにする。
-
-## ユーザー登録
-デプロイできたら、Viewボタンを押してアプリケーションを開き、自分のユーザー名、メールアドレス、パスワードを登録する。
-
-メールアドレスの確認。(追加の設定にあるメールの設定作業をしておけば、メールを受信して確認することもできます。)
-
-```
-heroku run rails mastodon:confirm_email USER_EMAIL=<メールアドレス> -a <アプリ名>
-```
-
-[Railsコンソールを使ってユーザー登録とメールアドレスの確認をする](https://github.com/tootsuite/documentation/blob/70bddee7d301e125447630e2b387d4f4abd3d813/Running-Mastodon/Administration-guide.md#creating-users-while-registration-is-closed)こともできます
-
-```
-heroku run rails c -a $APP_NAME
-account = Account.create!(username: 'ユーザー名')
-user = User.create!(email: 'メールアドレス', password: 'パスワード', account: account)
-user.confirm
-account.save!
-user.save!
-```
-
-自分を管理者にする
-
-```
-heroku run rails mastodon:make_admin USERNAME=<ユーザー名> -a <アプリ名>
-```
-
-ここまででMastodonを使ってみることができるはずです。アップロードされたファイルはDynoの再起動で消えちゃうので注意。
-
-# Heroku CLIを使う
+# Heroku CLIとgitコマンドを使う
 ## Herokuアプリの準備
 
 ```
@@ -118,7 +78,7 @@ user.save!
 heroku run rails mastodon:make_admin USERNAME=<ユーザーID> -a $APP_NAME
 ```
 
-ここまででMastodonを使ってみることができるはずです。アップロードされたファイルはDynoの再起動で消えちゃうので注意。
+ここまででMastodonを使ってみることができるはずです。とりあえず下記のコマンドでMastodonを開き、Log inのリンクからログインしてみてください。アップロードされたファイルはDynoの再起動で消えちゃうので注意してください。
 
 # うまくいかない時は
 アプリケーションのログを見ながらアクセスしてみる
@@ -387,6 +347,47 @@ Streaming APIに新しく作ったアプリケーションを使うように設�
 ```
 heroku config:set STREAMING_API_BASE_URL=wss://$STREAMING_APP_NAME.herokuapp.com -a $APP_NAME
 ```
+# Heroku Buttonを使う
+Heroku Buttonでデプロイすることもできます。
+
+## デプロイ
+https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Heroku-guide.md のHeroku Buttonを押し、
+- `App Name`を希望のアプリ名に
+- `S3_ENABLED`を`false`に
+- `LOCAL_DOMAIN`を`<アプリ名>.herokuapp.com`に
+- `SMTP_FROM_ADDRESS`を`notifications@localhost`に
+
+変更して、Deployボタンを押す。
+
+Manage appボタンからダッシュボードを開き、Dyno formationからConfigure Dynosをたどり、worker dynoをONにする。
+
+## ユーザー登録
+デプロイできたら、Viewボタンを押してアプリケーションを開き、自分のユーザー名、メールアドレス、パスワードを登録する。
+
+メールアドレスの確認。(追加の設定にあるメールの設定作業をしておけば、メールを受信して確認することもできます。)
+
+```
+heroku run rails mastodon:confirm_email USER_EMAIL=<メールアドレス> -a <アプリ名>
+```
+
+[Railsコンソールを使ってユーザー登録とメールアドレスの確認をする](https://github.com/tootsuite/documentation/blob/70bddee7d301e125447630e2b387d4f4abd3d813/Running-Mastodon/Administration-guide.md#creating-users-while-registration-is-closed)こともできます
+
+```
+heroku run rails c -a $APP_NAME
+account = Account.create!(username: 'ユーザー名')
+user = User.create!(email: 'メールアドレス', password: 'パスワード', account: account)
+user.confirm
+account.save!
+user.save!
+```
+
+自分を管理者にする
+
+```
+heroku run rails mastodon:make_admin USERNAME=<ユーザー名> -a <アプリ名>
+```
+
+ここまででMastodonを使ってみることができるはずです。アップロードされたファイルはDynoの再起動で消えちゃうので注意。
 
 # 参考文献
 - https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Heroku-guide.md
