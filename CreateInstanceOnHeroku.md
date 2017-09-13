@@ -71,6 +71,8 @@ git checkout -b heroku-branch refs/tags/$VERSION
 git push heroku heroku-branch:master
 ```
 
+`git push`コマンドでHerokuへのコードのデプロイとHerokuでのアプリケーションのビルドが行われます。数分かかるのでしばらく待ちます。うまくいかなかった場合には端末にエラーメッセージが表示されているかもしれません。
+
 データベースのマイグレーション
 
 ```
