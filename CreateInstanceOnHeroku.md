@@ -88,8 +88,8 @@ heroku config:set \
   PAPERCLIP_SECRET=`heroku run rails secret -a $APP_NAME` \
   SECRET_KEY_BASE=`heroku run rails secret -a $APP_NAME` \
   OTP_SECRET=`heroku run rails secret -a $APP_NAME` \
+  `heroku run rake mastodon:webpush:generate_vapid_key -a $APP_NAME` \
   -a $APP_NAME
-heroku config:set `heroku run rake mastodon:webpush:generate_vapid_key -a $APP_NAME` -a $APP_NAME
 ```
 
 - [ ] シークレットのもっと良い取得方法
