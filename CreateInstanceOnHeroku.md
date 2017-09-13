@@ -105,8 +105,8 @@ heroku ps:scale web=1 worker=1 -a $APP_NAME
 
 ```
 heroku run rails c -a $APP_NAME
-account = Account.create!(username: 'ユーザーID')
-user = User.create!(email: 'メールアドレス', password: 'パスワード', account: account)
+account = Account.create!(username: '<ユーザーID>')
+user = User.create!(email: '<メールアドレス>', password: '<パスワード>', account: account)
 user.confirm
 account.save!
 user.save!
@@ -115,7 +115,7 @@ user.save!
 自分を管理者にする
 
 ```
-heroku run rails mastodon:make_admin USERNAME=<ユーザー名> -a $APP_NAME
+heroku run rails mastodon:make_admin USERNAME=<ユーザーID> -a $APP_NAME
 ```
 
 ここまででMastodonを使ってみることができるはずです。アップロードされたファイルはDynoの再起動で消えちゃうので注意。
