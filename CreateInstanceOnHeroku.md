@@ -77,7 +77,6 @@ git push heroku heroku-branch:master
 
 ```
 heroku run rails db:migrate -a $APP_NAME
-heroku run rails db:seed -a $APP_NAME
 ```
 
 アプリケーションの設定
