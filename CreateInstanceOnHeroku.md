@@ -101,19 +101,11 @@ Dynoをスケールする
 heroku ps:scale web=1 worker=1 -a $APP_NAME
 ```
 
-`http://$APP_NAME.herokuapp.com`から自分のユーザー名、メールアドレス、パスワードを登録する
-
-メールアドレスの確認。(追加の設定にあるメールの設定作業をしておけば、メールを受信して確認することもできます。)
-
-```
-heroku run rails mastodon:confirm_email USER_EMAIL=<メールアドレス> -a $APP_NAME
-```
-
-[Railsコンソールを使ってユーザー登録とメールアドレスの確認をする](https://github.com/tootsuite/documentation/blob/70bddee7d301e125447630e2b387d4f4abd3d813/Running-Mastodon/Administration-guide.md#creating-users-while-registration-is-closed)こともできます
+[Railsコンソールを使ってユーザー登録とメールアドレスの確認をする](https://github.com/tootsuite/documentation/blob/70bddee7d301e125447630e2b387d4f4abd3d813/Running-Mastodon/Administration-guide.md#creating-users-while-registration-is-closed)
 
 ```
 heroku run rails c -a $APP_NAME
-account = Account.create!(username: 'ユーザー名')
+account = Account.create!(username: 'ユーザーID')
 user = User.create!(email: 'メールアドレス', password: 'パスワード', account: account)
 user.confirm
 account.save!
