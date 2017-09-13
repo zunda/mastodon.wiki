@@ -48,7 +48,7 @@ heroku run rails mastodon:make_admin USERNAME=<ユーザー名> -a <アプリ名
 ```
 APP_NAME=<希望のアプリ名>
 heroku create $APP_NAME
-heroku buildpacks:add https://github.com/heroku/heroku-buildpack-apt
+heroku buildpacks:add https://github.com/heroku/heroku-buildpack-apt -a $APP_NAME
 heroku buildpacks:add heroku/nodejs -a $APP_NAME
 heroku buildpacks:add heroku/ruby -a $APP_NAME
 heroku addons:create heroku-postgresql -a $APP_NAME
@@ -60,13 +60,13 @@ PapertrailかLogentriesなども付けておくとよい。
 
 ## デプロイ
 
-コードをデプロイする。例えば、
+コードをデプロイする。例えばv1.6.0を使うなら、
 
 ```
 git clone https://github.com/tootsuite/mastodon.git
 cd mastodon
 heroku git:remote -a $APP_NAME
-git push heroku master
+git push heroku v1.6.0:master
 ```
 
 データベースのマイグレーション
