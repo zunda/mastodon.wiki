@@ -2,7 +2,7 @@
 
 Heroku Buttonを使う手順、または、Heroku CLIを使う手順に従ってデプロイして、必要なら追加の設定もしてください。S3の設定をしないとdynoの再起動とともにメディアファイルが消えてしまいます。継続して運用する見込みならインスタンスの存在を広く知らせる前にファイルストアの設定をしておいた方が良さそうです。なお、現在のところ[アプリケーション1つではStreaming APIは動作しません](https://github.com/tootsuite/mastodon/issues/1119)。下記のStreaming APIの有効化の項のように2つめのアプリケーションを作成することで対応できます。
 
-# Heroku CLIとgitコマンドを使う
+# Heroku CLIとgitコマンドを使ってデプロイする
 ## Herokuアプリの準備
 
 ```
