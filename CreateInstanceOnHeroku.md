@@ -63,10 +63,12 @@ PapertrailかLogentriesなども付けておくとよい。
 コードをデプロイする。例えばv1.6.0を使うなら、
 
 ```
+VERSION=v1.6.0
 git clone https://github.com/tootsuite/mastodon.git
 cd mastodon
 heroku git:remote -a $APP_NAME
-git push heroku v1.6.0:master
+git checkout -b heroku-branch refs/tags/$VERSION
+git push heroku heroku-branch:master
 ```
 
 データベースのマイグレーション
