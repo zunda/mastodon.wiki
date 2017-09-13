@@ -83,19 +83,17 @@ heroku run rails db:seed -a $APP_NAME
 アプリケーションの設定
 
 ```
-heroku config:set HEROKU=true -a $APP_NAME
-heroku config:set LOCAL_DOMAIN=$APP_NAME.herokuapp.com -a $APP_NAME
-heroku config:set PAPERCLIP_SECRET=`heroku run rails secret -a $APP_NAME` -a $APP_NAME
-heroku config:set SECRET_KEY_BASE=`heroku run rails secret -a $APP_NAME` -a $APP_NAME
-heroku config:set OTP_SECRET=`heroku run rails secret -a $APP_NAME` -a $APP_NAME
+heroku config:set \
+  HEROKU=true \
+  LOCAL_DOMAIN=$APP_NAME.herokuapp.com \
+  PAPERCLIP_SECRET=`heroku run rails secret -a $APP_NAME` \
+  SECRET_KEY_BASE=`heroku run rails secret -a $APP_NAME` \
+  OTP_SECRET=`heroku run rails secret -a $APP_NAME` \
+  -a $APP_NAME
+heroku config:set `heroku run rake mastodon:webpush:generate_vapid_key -a $APP_NAME` -a $APP_NAME
 ```
 
 - [ ] シークレットのもっと良い取得方法
-
-Web Push notificationsを利用する場合には、下記の手順で`VAPID_PRIVATE_KEY`と`VAPID_PUBLIC_KEY`も設定する (1.5.0から):
-```
-heroku config:set `heroku run rake mastodon:webpush:generate_vapid_key -a $APP_NAME` -a $APP_NAME
-```
 
 ## ユーザー登録
 Dynoをスケールする
