@@ -20,10 +20,10 @@ PapertrailかLogentriesなども付けておくとよい。
 
 ## デプロイ
 
-コードをデプロイする。例えばv1.6.0を使うなら、
+コードをデプロイする。例えばv1.6.1を使うなら、
 
 ```
-VERSION=v1.6.0
+VERSION=v1.6.1
 git clone https://github.com/tootsuite/mastodon.git
 cd mastodon
 heroku git:remote -a $APP_NAME
