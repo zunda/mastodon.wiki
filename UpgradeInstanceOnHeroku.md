@@ -49,52 +49,6 @@ Heroku Buttonでアプリケーションを作成した場合にはそのまま�
 
 [CreateInstanceOnHerokuのデプロイの項](CreateInstanceOnHeroku#%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4)を参考に、手元にワーキングコピーを作成してから、上記のHeroku CLIを使った場合と同様に更新してください。
 
-## Pipelinesを使っている場合
-手元では[Pipelines](https://devcenter.heroku.com/articles/pipelines)でステージングのアプケーションに`zunda-ninja-on-heroku`ブランチから自動デプロイするようにしてあります。データベースのmigratinのために、下記のRelease Phaseも利用しましょう。
-
-まずは更新をマージしてステージングにデプロイ。
-
-```
-$ git checkout master
-$ git pull upstream
-$ git rebase upstream/master
-$ git rev-parse master
-ebbbcfef1c805efbf0c6b80e4e9f1d7bcddba2ba
-$ git checkout zunda-ninja-on-heroku
-$ git merge master
-$ git push
-$ git checkout master
-$ git push
-```
-
-あるいはリリース版をマージしてデプロイ。
-
-```
-$ git pull upstream
-$ git rev-parse v1.3
-010e4f2879fe2d31bc01c035d97888d78da7ac03
-$ git checkout zunda-ninja-on-heroku
-$ git merge v1.3
-$ git push
-```
-
-masterも進めておこう。
-
-```
-$ git checkout master
-$ git rebase upstream/master
-$ git push
-```
-
-次にステージングアプリをちょっと触って問題なさそうならプロダクションにプロモート。
-
-Slugが大きくなりすぎて、`Warning: Your slug size exceeds our soft limit (360 MB) which may affect boot time.`などと警告が出た場合にはビルドキャッシュを消去しておくのがおすすめです。次のデプロイではslugが少し小さくなります。
-
-```
-$ heroku plugins:install heroku-repo
-$ heroku repo:purge_cache -a $APP_NAME
-```
-
 ## 脆弱性の発見されたaptパッケージを更新する
 v1.4からはslug内に、アプリケーションの動作に必要なaptパッケージを持つようになりました。これらのパッケージに脆弱性が発見されてパッケージが更新された場合には、slug内のパッケージも更新が必要です。上記の手順でアプリケーションをデプロイしてください。
 
