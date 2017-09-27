@@ -14,47 +14,40 @@ heroku maintenance:off -a $APP_NAME
 Standard以上のHeroku Postgresでは`pg:copy`よりも[Follower changeover](https://devcenter.heroku.com/articles/upgrading-heroku-postgres-databases#upgrade-with-follower-changeovers)の方がアプリケーションを停止させておく時間が短くて済む可能性が高いです。
 
 # 更新されたコードをデプロイする
-Heroku Buttonを使った場合、あるいは、Heroku CLIを使った場合の手順のどちらかコードを更新した後、データベースをmigrateします。
+Heroku CLIを使った場合、あるいは、Heroku Buttonを使った場合の手順のどちらかコードを更新した後、データベースをmigrateします。
+
+## Heroku CLIを使った場合
+[CreateInstanceOnHerokuのデプロイの項](CreateInstanceOnHeroku#%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4)のように、ワーキングコピーの`origin`リモートにMastodonの上流のレポジトリが、`heroku-branch`ブランチにHerokuアプリケーションのコードがある場合は、下記のように更新されたコードをデプロイできます。
+
+まず、ワーキングコピーに上流の変更内容を取得します。
+
+```
+cd mastodon
+git checkout master
+git pull
+```
+
+次にHerokuアプリケーションのコードがあるブランチに変更内容を取り込みます。ここでは`v1.6.2`タグの内容を取り込んでみます (執筆時点ではまだこのタグはありません)。
+
+```
+git checkout heroku-branch
+git merge v1.6.2
+```
+
+ローカルに加えた変更内容が更新内容とconflictする場合は、適宜修正が必要です。
+
+修正が終わったらデプロイします。
+
+```
+git push heroku heroku-branch:master
+```
+
+また、下記の様にPipelinesを使うと作業を省力化できます。
 
 ## Heroku Buttonを使った場合
 Heroku Buttonでアプリケーションを作成した場合にはそのままではコードを更新することができません。
 
-Heroku CLIを使った場合と同様、`git push heroku master`コマンドでコードを更新する場合には、
-
-```
-git clone https://github.com/tootsuite/mastodon.git
-cd mastodon
-heroku git:remote -a $APP_NAME
-```
-
-することでcloneしたレポジトリに`heroku`リモートが追加されます。
-
-```
-git pull
-git push heroku v1.3.3:master
-```
-
-などとして、`v1.3.3`タグを`heroku`リモートの`master` (アプリケーションのコード置き場) にアップロードできます。
-
-また、下記の様にPipelinesを使うと作業を省力化できます。
-
-## Heroku CLIを使った場合
-
-```
-git clone https://github.com/tootsuite/mastodon.git
-```
-
-した場合、
-
-```
-cd mastodon
-git pull
-git push heroku v1.3.3:master
-```
-
-などとして、`v1.3.3`タグを`heroku`リモートの`master` (アプリケーションのコード置き場) にアップロードできます。
-
-また、下記の様にPipelinesを使うと作業を省力化できます。
+[CreateInstanceOnHerokuのデプロイの項](CreateInstanceOnHeroku#%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4)を参考に、手元にワーキングコピーを作成してから、上記のHeroku CLIを使った場合と同様に更新してください。
 
 ## Pipelinesを使っている場合
 手元では[Pipelines](https://devcenter.heroku.com/articles/pipelines)でステージングのアプケーションに`zunda-ninja-on-heroku`ブランチから自動デプロイするようにしてあります。データベースのmigratinのために、下記のRelease Phaseも利用しましょう。
