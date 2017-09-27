@@ -101,7 +101,7 @@ heroku run rake db:migrate -a $APP_NAME
 heroku ps:restart -a $APP_NAME
 ```
 
-v1.6.0の後に、プライマリキーの型が`integer`から`bigint`に変更されました。稼働中のアプリケーションがある場合にmigrationが失敗する可能性があります。アプリケーションんをメンテナンスモードにしてからmigrationをしてください。手元では5分くらいかかりました。
+v1.6.0の後に、プライマリキーの型が`integer`から`bigint`に変更されました。稼働中のアプリケーションがある場合にmigrationが失敗する可能性があります。アプリケーションをメンテナンスモードにしてからmigrationをしてください。手元では5分くらいかかりました。
 
 ```
 heroku maintenance:on -a $APP_NAME
