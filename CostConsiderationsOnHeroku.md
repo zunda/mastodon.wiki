@@ -61,21 +61,28 @@ Hobby DevプランのHeroku Redisには同時接続数が20以内という制限
 | Sidekiq スレッド数 | `Procfile`で`sidekiq -c ${SIDEKIQ_THREADS:-5}` | `SIDEKIQ_THREADS` | 2 |
 | npm worker数 | `streaming/index.js` | `STREAMING_CLUSTER_NUM` | 5 |
 
-## Amazon S3: $0.05 (無料期間内)
-2017年5月分は下記のような使用量となりました。
+## Amazon S3: $0.22 (無料期間内)
+2017年5、9月分は下記のような使用量となりました。
 無料枠がなくなったらどうなるのかな？
 
-| 項目 | 実績使用量 | 料金 |
-|---|---|---|
-| Data transfer | --- | --- |
-| AWS USE1-CAN1-AWS-Out-Bytes | 0.000181 GB | $0.01 |
-| AWS USE1-EUC1-AWS-Out-Bytes | 0.000241 GB | $0.00 |
-| AWS USE1-USW2-AWS-Out-Bytes | 0.021 GB | $0.00 |
-| Bandwidth in per month | 0.0000003 GB | $0.00 |
-| Bandwidth out under the montly global free tier | 1.087 GB | $0.00 |
+| 項目 | 5月分実績使用量 | 5月分料金 | 9月分実績使用量 | 9月分料金 |
+|---|---|---|---|---|
+| Data transfer | --- | --- | --- | --- |
+| AWS USE1-APN1-AWS-Out-Bytes | 0 | 0 | 0.081 GB | $0.00
+| AWS USE1-APS1-AWS-Out-Bytes | 0 | 0 | 0.000009 GB | $0.00
+| AWS USE1-CAN1-AWS-Out-Bytes | 0.000181 GB | $0.01 | 0.001 GB | $0.00
+| AWS USE1-EUC1-AWS-Out-Bytes | 0.000241 GB | $0.00 | 0.000001 GB | $0.00
+| AWS USE1-USE2-AWS-Out-Bytes | 0 | 0 | 0.000285 GB | $0.00
+| AWS USE1-USW2-AWS-Out-Bytes | 0.021 GB | $0.00 | 0.015 GB | $0.00
+| Bandwidth in per month | 0.0000003 GB | $0.00 | 0.000003 GB | $0.00
+| Bandwidth out under the montly global free tier | 1.087 GB | $0.00 | 2.341 GB |+$0.00
 | S3 Requests | --- | --- |
-| $0.00/req PUT, COPY, POST, or LIST | 2,000 | $0.00 |
-| $0.005/req PUT, COPY, POST, or LIST | 8,832 | $0.04 |
+| $0.00/req PUT, COPY, POST, or LIST | 2,000 | $0.00 | 2,000 | $0.00
+| $0.005/req PUT, COPY, POST, or LIST | 8,832 | $0.04 | 23,354 | $0.12
+| $0.00/req GET | --- | --- | 20,000 | $0.00
+| $0.004/10,000 req GET | --- | --- | 53,752 | $0.02
+| $0.000/GB  | --- | --- | 5GB-Mo | $0.00
+| $0.023/GB first 50TB/month | --- | --- | 3.5682 GB-Mo | $0.08
 
 ## メール: 不要
 このアプリケーションにはメールAdd-onをつけましたが、[`rails mastodon:confirm_email`コマンドを使えばメールの受信は不要](CreateInstanceOnHeroku#%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E7%99%BB%E9%8C%B2)でした。
