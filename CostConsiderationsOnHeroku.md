@@ -75,7 +75,7 @@ Hobby DevプランのHeroku Redisには同時接続数が20以内という制限
 | AWS USE1-USE2-AWS-Out-Bytes | 0 | 0 | 0.000285 GB | $0.00
 | AWS USE1-USW2-AWS-Out-Bytes | 0.021 GB | $0.00 | 0.015 GB | $0.00
 | Bandwidth in per month | 0.0000003 GB | $0.00 | 0.000003 GB | $0.00
-| Bandwidth out under the montly global free tier | 1.087 GB | $0.00 | 2.341 GB |+$0.00
+| Bandwidth out under the montly global free tier | 1.087 GB | $0.00 | 2.341 GB | $0.00
 | S3 Requests | --- | --- |
 | $0.00/req PUT, COPY, POST, or LIST | 2,000 | $0.00 | 2,000 | $0.00
 | $0.005/req PUT, COPY, POST, or LIST | 8,832 | $0.04 | 23,354 | $0.12
@@ -83,6 +83,7 @@ Hobby DevプランのHeroku Redisには同時接続数が20以内という制限
 | $0.004/10,000 req GET | --- | --- | 53,752 | $0.02
 | $0.000/GB  | --- | --- | 5GB-Mo | $0.00
 | $0.023/GB first 50TB/month | --- | --- | 3.5682 GB-Mo | $0.08
+| 合計 | --- | $0.05 | --- | $0.22
 
 ## メール: 不要
 このアプリケーションにはメールAdd-onをつけましたが、[`rails mastodon:confirm_email`コマンドを使えばメールの受信は不要](CreateInstanceOnHeroku#%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E7%99%BB%E9%8C%B2)でした。
