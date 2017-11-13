@@ -44,6 +44,9 @@ git push heroku heroku-branch:master
 
 また、下記の様にPipelinesを使うと作業を省力化できます。
 
+## Pipelinesを使う
+- [ ] 書く
+
 ## Heroku Buttonを使った場合
 Heroku Buttonでアプリケーションを作成した場合にはそのままではコードを更新することができません。
 
