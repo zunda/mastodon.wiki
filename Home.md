@@ -4,3 +4,5 @@ HerokuでMastodonの (1アカウント) インスタンスを運用する場合�
 - [HerokuのMastodonインスタンスを更新する](UpgradeInstanceOnHeroku)
 - [HerokuでMastodonインスタンスを運用する費用について](CostConsiderationsOnHeroku)
 - [HerokuのMastodonインスタンスを廃棄する](TearDownInstanceOnHeroku)
+
+- [Herokuでの運用について細かいこと](DetailsInRunningOnHeroku)
