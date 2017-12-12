@@ -10,7 +10,7 @@
 
 というわけで、ぼっちインスタンス https://mastodon.zunda.ninja/ をHerokuで運用して気づいたあれこれを記しておきます。Herokuでの、より一般的なインスタンスの運用については https://github.com/zunda/mastodon/wiki にまとめてありますので参照してみてください。
 
-この記事は[Mastodon Advent Calendar 2017](https://adventar.org/calendars/2178)の12月12日分です。11日分はabcangさんの『[Mastodonのエラー情報をErrbitで収集してみる](https://qiita.com/abcang/items/d07688d70d48661f22b9)』でした。13日分は[yi0713さんの担当](https://adventar.org/calendars/2178#list-2017-12-13)です。
+この記事は[Mastodon Advent Calendar 2017](https://adventar.org/calendars/2178)の12月12日分です。11日分はabcangさんの『[Mastodonのエラー情報をErrbitで収集してみる](https://qiita.com/abcang/items/d07688d70d48661f22b9)』でした。13日分はぜま✅クラゲ丼鯖缶さんの『[マストドンで学術インスタンスみたいなものをやろうとしたらわりと異端だった](https://kurage.cc/advent2017/)』です。
 
 ## Config varで挙動を調整
 Mastodonはweb (Puma)、worker (Sidekiq)それぞれ1 dynoを割り当てるようにコードが書かれていますが、Herokuでは、CPU負荷よりもメモリが主な制限になっているようです。Pumaのプロセスあたりのスレッド数を減らして、PumaとSidekiqをメモリ512MBのdyno 1台に詰め込んで運用しています。
