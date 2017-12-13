@@ -296,7 +296,7 @@ gem 'rollbar'
 gem 'scout_apm', '>= 2.3.0.pre2', '< 3.0.pre'
 ```
 
-## StatsdとDatadog
+### StatsdとDatadog
 Add-onではないけれど。
 
 バルス祭りでpumaからのレスポンスだけではなくsidekiqの稼働状況も監視したいと気づいたので、[プルリクエスト](https://github.com/tootsuite/mastodon/pull/5225)を出してみたのですが、「[それstatsdでできるで](https://github.com/tootsuite/mastodon/pull/5225#issuecomment-334435857)」って。
@@ -331,3 +331,34 @@ STATSD_ADDR:              localhost:8125
 楽しい。
 
 ここで、雪餅さんはPrometheusで収集したメトリクスをGrafanaで可視化しておられます。Mastodon Advent Calendar 2017 6日目の[Mastodon の Sidekiq 統計情報を収集・閲覧する。](https://blog.yukimochi.jp/2017/12/prometheus-mastodon-sidekiq.html)をご覧ください！
+
+## インスタンスの統計情報
+(2017-12-13追記)
+
+HobbyプランのHeroku Postgresはキャッシュが無くてテーブル掃いたりするとちょっと遅い。https://mastodon.zunda.ninja/about/more に表示されるユーザー数、トゥート数、連合先の数はそれほど最新じゃなくても問題ない(よね？)ので、`app/presenters/instance_presenter.rb`を編集して、一度数えたら長めにキャッシュするようにしてあります。`Rails.cache`はRedisを使ってくれるみたいで、Dynoを再起動してもキャッシュは消えません。
+
+```patch
+
+
+--- a/app/presenters/instance_presenter.rb
++++ b/app/presenters/instance_presenter.rb
+@@ -17,15 +17,15 @@ class InstancePresenter
+   end
+ 
+   def user_count
+-    Rails.cache.fetch('user_count') { User.confirmed.count }
++    @user_count ||= Rails.cache.fetch('user_count', expires_in: 37.hours) { User.confirmed.count }
+   end
+ 
+   def status_count
+-    Rails.cache.fetch('local_status_count') { Account.local.sum(:statuses_count) }
++    @status_count ||= Rails.cache.fetch('local_status_count', expires_in: 11.hours) { Account.local.sum(:statuses_count) }
+   end
+ 
+   def domain_count
+-    Rails.cache.fetch('distinct_domain_count') { Account.distinct.count(:domain) }
++    @domain_count ||= Rails.cache.fetch('distinct_domain_count', expires_in: 17.hours) { Account.distinct.count(:domain) }
+   end
+ 
+   def version_number
+```
