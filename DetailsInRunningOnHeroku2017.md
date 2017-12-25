@@ -362,3 +362,31 @@ HobbyプランのHeroku Postgresはキャッシュが無くてテーブル掃い
  
    def version_number
 ```
+
+## ローカルタイムラインのためのトゥートのインデックス
+(2017-12-25追記)
+
+ぼっちインスタンスでは、[ローカルタイムラインを生成する下記のようなクエリが遅い](https://mastodon.zunda.ninja/@zundan/98830605465042155)ことがあるようです。
+
+```
+SELECT "statuses"."id", "statuses"."updated_at" FROM "statuses" LEFT OUTER JOIN "accounts" ON "accounts"."id" = "statuses"."account_id" WHERE ("statuses"."local" = ? OR "statuses"."uri" IS NULL) AND "statuses"."visibility" = ? AND (statuses.reblog_of_id IS NULL) AND (statuses.reply = FALSE OR statuses.in_reply_to_account_id = statuses.account_id) AND "accounts"."silenced" = ? ORDER BY "statuses"."id" DESC LIMIT ?
+```
+
+[`status`テーブルの最近のデータがリモート多め未収載多めだったりしてLTLに出せるトゥートが少ないと遅くなるらし](https://gist.github.com/tateisu/58d8e566f67a2cd3aa999c7c4b5e6ee1)く、部分インデックスの作成で改善できるとのこと。
+
+```
+> CREATE INDEX accounts_not_silenced ON accounts using btree (id)
+WHERE not silenced;
+
+Time: 5044.809 ms
+
+> CREATE INDEX statuses_public_local ON statuses  using btree (id)
+WHERE "statuses"."visibility" = 0 
+AND (statuses.reblog_of_id IS NULL)
+AND (statuses.reply = FALSE OR statuses.in_reply_to_account_id = statuses.account_id) 
+AND ("statuses"."local" = TRUE OR "statuses"."uri" IS NULL);
+
+Time: 69976.339 ms
+```
+
+[`EXPLAIN ANALYZE`で3.6秒かかっていたものが0.13秒になりました](https://gist.github.com/zunda/ea6744621f3369dca175cf16bd94d831)。ありがたい!
