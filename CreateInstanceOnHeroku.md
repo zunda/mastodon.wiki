@@ -314,7 +314,7 @@ git add Procfile
 git commit -m 'Start streaming service'
 ```
 
-`.profile.d/mastodon-nodejs-dataurl.sh`として下記の内容のファイル (Private Spacesでは動作しません) を作成して、
+`.profile.d/mastodon-nodejs-dataurl.sh`として下記の内容のファイルを作成して、
 
 ```
 # Obtain info from DATABASE_URL
