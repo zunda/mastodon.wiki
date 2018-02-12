@@ -1,16 +1,39 @@
+== Bonsai Elasticsearchを使う場合
+https://elements.heroku.com/addons/bonsai
+
+`.profile`でadd-onのconfig varをMastodonの環境変数にします。
+
+```bash
+# Obtain info from BONSAI_URL for Bonsai Elasticsearch
+# run `heroku config:set ES_ENABLED=true` to enable Elasticsearch
+if [ -n "$BONSAI_URL" ]; then
+	# it seems that we can put everything into ES_HOST
+	export ES_HOST=$BONSAI_URL
+	export ES_PREFIX=
+	export ES_PORT=
+fi
 ```
+
+Add-onの生成とインデックスの作成
+
+```bash
 $ heroku addons:create bonsai -a $APP_NAME
 $ heroku run rails chewy:deploy -a $APP_NAME
 Default type scope order, limit and offset are ignored and will be nullified
 Resetting StatusesIndex
+```
+
+20分間くらいで下記のエラーになりました。
+
+```
   :
 rails aborted!
 Elasticsearch::Transport::Transport::Errors::Forbidden: [403] {"code":403,"message":"Updates to this cluster have been disabled. Please contact support@bonsai.io for further details."}
 ```
 
-2018-02-12 03:56:37 UTC - 2018-02-12 04:17:18 UTC
+当ぼっちインスタンスのトゥート数は無償プランには入りきなかったようです。
 
-あー
+うまくいった場合には下記のように全文検索を有効にします。
 
 ```
 $ heroku config:set ES_ENABLED=true -a $APP_NAME
