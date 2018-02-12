@@ -16,7 +16,8 @@ Add-onの生成とインデックスの作成
 
 ```bash
 $ heroku addons:create bonsai -a $APP_NAME
-$ heroku run rails chewy:deploy -a $APP_NAME
+$ heroku run:detached rails chewy:deploy -a $APP_NAME
+$ heroku logs -t -a $APP_NAME | grep run.
 Default type scope order, limit and offset are ignored and will be nullified
 Resetting StatusesIndex
 ```
@@ -53,4 +54,6 @@ fi
 
 ```bash
 $ heroku addons:create searchbox:starter -a $APP_NAME
+$ heroku run:detached rails chewy:deploy -a $APP_NAME
+$ heroku logs -t -a $APP_NAME | grep run.
 ```
