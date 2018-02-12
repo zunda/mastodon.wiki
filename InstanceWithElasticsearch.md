@@ -1,4 +1,4 @@
-== Bonsai Elasticsearchを使う場合
+## Bonsai Elasticsearchを使う場合
 https://elements.heroku.com/addons/bonsai
 
 `.profile`でadd-onのconfig varをMastodonの環境変数にします。
