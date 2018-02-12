@@ -57,3 +57,9 @@ $ heroku addons:create searchbox:starter -a $APP_NAME
 $ heroku run:detached rails chewy:deploy -a $APP_NAME
 $ heroku logs -t -a $APP_NAME | grep run.
 ```
+
+うまくいった場合には下記のように全文検索を有効にします。
+
+```
+$ heroku config:set ES_ENABLED=true -a $APP_NAME
+```
