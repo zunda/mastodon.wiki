@@ -38,3 +38,21 @@ Elasticsearch::Transport::Transport::Errors::Forbidden: [403] {"code":403,"messa
 ```
 $ heroku config:set ES_ENABLED=true -a $APP_NAME
 ```
+
+## Searchbox Elasticsearchを使う場合
+https://elements.heroku.com/addons/searchbox
+
+`.profile`でadd-onのconfig varをMastodonの環境変数にします。
+
+```bash
+# Obtain info from SEARCHBOX_SSL_URL for Searchbox Elasticsearch
+if [ -n "$SEARCHBOX_SSL_URL" ]; then
+  export ES_HOST=$SEARCHBOX_SSL_URL
+  export ES_PREFIX=
+  export ES_PORT=
+fi
+```
+
+```bash
+$ heroku addons:create searchbox:starter -a $APP_NAME
+```
