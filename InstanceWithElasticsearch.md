@@ -5,9 +5,7 @@ https://elements.heroku.com/addons/bonsai
 
 ```bash
 # Obtain info from BONSAI_URL for Bonsai Elasticsearch
-# run `heroku config:set ES_ENABLED=true` to enable Elasticsearch
 if [ -n "$BONSAI_URL" ]; then
-	# it seems that we can put everything into ES_HOST
 	export ES_HOST=$BONSAI_URL
 	export ES_PREFIX=
 	export ES_PORT=
