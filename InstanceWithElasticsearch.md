@@ -63,3 +63,5 @@ $ heroku logs -t -a $APP_NAME | grep run.
 ```
 $ heroku config:set ES_ENABLED=true -a $APP_NAME
 ```
+
+少なくともStarterプランでは日本語は検索対象になっていない模様です。Kuromojiが入ってないのかな？
