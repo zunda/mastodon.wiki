@@ -65,3 +65,5 @@ $ heroku config:set ES_ENABLED=true -a $APP_NAME
 ```
 
 少なくともStarterプランでは日本語は検索対象になっていない模様です。Kuromojiが入ってないのかな？
+
+https://github.com/zunda/mastodon/commit/84c61bdbce8fa8dcbcd9fa93891dad0841a1b0ce
