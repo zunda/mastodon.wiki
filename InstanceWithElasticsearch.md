@@ -52,6 +52,45 @@ if [ -n "$SEARCHBOX_SSL_URL" ]; then
 fi
 ```
 
+日本語を検索対象にできるよう、[`app/chewy/statuses_index.rb`の冒頭部分を下記のように変更](https://github.com/zunda/mastodon/commit/84c61bdbce8fa8dcbcd9fa93891dad0841a1b0ce)して、トークナイザーに`kuromoji`を使うようにします。ついでに`icu_normalizer`で規格化をするようにもしてみました (参考: [Elasticsearch 日本語形態素解析のための文字列正規化の重要性](https://medium.com/hello-elasticsearch/elasticsearch-c98fd9ce6a18)):
+
+```ruby
+class StatusesIndex < Chewy::Index
+  settings index: { refresh_interval: '15m' }, analysis: {
+    filter: {
+      english_stop: {
+        type: 'stop',
+        stopwords: '_english_',
+      },
+      english_stemmer: {
+        type: 'stemmer',
+        language: 'english',
+      },
+      english_possessive_stemmer: {
+        type: 'stemmer',
+        language: 'possessive_english',
+      },
+    },
+    analyzer: {
+      content: {
+        tokenizer: 'kuromoji_tokenizer',
+        char_filter: %w(
+          icu_normalizer
+        ),
+        filter: %w(
+          english_possessive_stemmer
+          asciifolding
+          english_stop
+          english_stemmer
+        ),
+      },
+    },
+  }
+```
+
+Add-onの生成とインデックスの作成
+
+
 ```bash
 $ heroku addons:create searchbox:starter -a $APP_NAME
 $ heroku run:detached rails chewy:deploy -a $APP_NAME
@@ -66,7 +105,15 @@ rails aborted!
 Elasticsearch::Transport::Transport::ServerError: [429] {"error_id":"f0836083-4465-4a48-aa18-138786910b79","errors":[{"code":99701,"message":"You have reached your maximum storage size, upgrade your plan for more storage"}]}
 ```
 
-当ぼっちインスタンスのトゥート数は無償プランには入りきなかったようです。Microプラン($9/月)だとどうだろう？25分くらいで最初のインデックスが終わったようです。入りきったかな？
+当ぼっちインスタンスのトゥート数は無償プランには入りきなかったようです。Microプラン($9/月)だとどうだろう？
+
+```bash
+$ heroku addons:create searchbox:micro -a $APP_NAME
+$ heroku run:detached rails chewy:deploy -a $APP_NAME
+$ heroku logs -t -a $APP_NAME | grep run.
+```
+
+25分くらいで最初のインデックスが終わったようです。入りきったかな？
 
 ![](https://s3.amazonaws.com/zundan-mastodon/media_attachments/files/000/076/716/original/b937b4343385fb48.png)
 
@@ -77,5 +124,3 @@ $ heroku config:set ES_ENABLED=true -a $APP_NAME
 ```
 
 ![](https://s3.amazonaws.com/zundan-mastodon/media_attachments/files/000/076/718/original/b0a8513c1e0a404d.png)
-
-https://github.com/zunda/mastodon/commit/84c61bdbce8fa8dcbcd9fa93891dad0841a1b0ce
