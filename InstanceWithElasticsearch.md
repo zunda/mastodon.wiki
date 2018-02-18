@@ -34,7 +34,7 @@ Elasticsearch::Transport::Transport::Errors::Forbidden: [403] {"code":403,"messa
 
 うまくいった場合には下記のように全文検索を有効にします。
 
-```
+```bash
 $ heroku config:set ES_ENABLED=true -a $APP_NAME
 ```
 
