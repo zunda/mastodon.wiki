@@ -57,10 +57,6 @@ $ heroku addons:create searchbox:starter -a $APP_NAME
 $ heroku run:detached rails chewy:deploy -a $APP_NAME
 $ heroku logs -t -a $APP_NAME | grep run.
 ```
-$ heroku logs -t -a $APP_NAME | grep run.
-Default type scope order, limit and offset are ignored and will be nullified
-Resetting StatusesIndex
-```
 
 5分くらいで下記のエラーになりました。
 
@@ -70,7 +66,9 @@ rails aborted!
 Elasticsearch::Transport::Transport::ServerError: [429] {"error_id":"f0836083-4465-4a48-aa18-138786910b79","errors":[{"code":99701,"message":"You have reached your maximum storage size, upgrade your plan for more storage"}]}
 ```
 
-当ぼっちインスタンスのトゥート数は無償プランには入りきなかったようです。Microプラン($9/月)だとどうだろう？
+当ぼっちインスタンスのトゥート数は無償プランには入りきなかったようです。Microプラン($9/月)だとどうだろう？25分くらいで最初のインデックスが終わったようです。入りきったかな？
+
+![](https://s3.amazonaws.com/zundan-mastodon/media_attachments/files/000/076/716/original/b937b4343385fb48.png)
 
 うまくいった場合には下記のように全文検索を有効にします。
 
