@@ -1,5 +1,5 @@
 1アカウントインスタンス https://mastodon.zunda.ninja/ のHerokuでの運用経験から、どのような費用がかかるかまとめてみました。
-合計$16.05/月程度となりました。
+合計$16.05/月程度となりました。全文検索する場合には、さらに＄9/月程度かかりそうです。
 
 2017年6月1日の執筆現在、このインスタンスは
 - 1アカウントが登録していて、
@@ -94,3 +94,6 @@ Hobby DevプランのHeroku Redisには同時接続数が20以内という制限
 2017-05-02に`sample#`にマッチするログを記録しないようにしてみました。`log-runtime-metrics`で得られる各種メトリクスが記録されなくなります。これで無料プランの制限内におさまるといいな。
 
 2017-05-07。やはりPapertrailの容量制限を超えてしまうことがあるようです。Logentriesに移行しよう。
+
+## 全文検索: $9/月
+最近のMastodonではElasticsearchで全文検索が可能です。[Searchbox Elasticsearchを利用する](InstanceWithElasticsearch#searchbox-elasticsearch%E3%82%92%E4%BD%BF%E3%81%86%E5%A0%B4%E5%90%88)と$9/月程度で運用できそうです。
