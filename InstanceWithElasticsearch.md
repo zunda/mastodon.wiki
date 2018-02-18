@@ -22,7 +22,7 @@ Default type scope order, limit and offset are ignored and will be nullified
 Resetting StatusesIndex
 ```
 
-20分間くらいで下記のエラーになりました。
+20分くらいで下記のエラーになりました。
 
 ```
   :
@@ -57,6 +57,20 @@ $ heroku addons:create searchbox:starter -a $APP_NAME
 $ heroku run:detached rails chewy:deploy -a $APP_NAME
 $ heroku logs -t -a $APP_NAME | grep run.
 ```
+$ heroku logs -t -a $APP_NAME | grep run.
+Default type scope order, limit and offset are ignored and will be nullified
+Resetting StatusesIndex
+```
+
+5分くらいで下記のエラーになりました。
+
+```
+  :
+rails aborted!
+Elasticsearch::Transport::Transport::ServerError: [429] {"error_id":"f0836083-4465-4a48-aa18-138786910b79","errors":[{"code":99701,"message":"You have reached your maximum storage size, upgrade your plan for more storage"}]}
+```
+
+当ぼっちインスタンスのトゥート数は無償プランには入りきなかったようです。Microプラン($9/月)だとどうだろう？
 
 うまくいった場合には下記のように全文検索を有効にします。
 
@@ -64,6 +78,5 @@ $ heroku logs -t -a $APP_NAME | grep run.
 $ heroku config:set ES_ENABLED=true -a $APP_NAME
 ```
 
-少なくともStarterプランでは日本語は検索対象になっていない模様です。Kuromojiが入ってないのかな？
 
 https://github.com/zunda/mastodon/commit/84c61bdbce8fa8dcbcd9fa93891dad0841a1b0ce
