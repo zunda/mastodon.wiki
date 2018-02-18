@@ -52,7 +52,7 @@ if [ -n "$SEARCHBOX_SSL_URL" ]; then
 fi
 ```
 
-日本語を検索対象にできるよう、[`app/chewy/statuses_index.rb`の冒頭部分を下記のように変更](https://github.com/zunda/mastodon/commit/84c61bdbce8fa8dcbcd9fa93891dad0841a1b0ce)して、トークナイザーに`kuromoji`を使うようにします。ついでに`icu_normalizer`で規格化をするようにもしてみました (参考: [Elasticsearch 日本語形態素解析のための文字列正規化の重要性](https://medium.com/hello-elasticsearch/elasticsearch-c98fd9ce6a18)):
+日本語を検索対象にできるよう、[`app/chewy/statuses_index.rb`の冒頭部分を下記のように変更](https://github.com/zunda/mastodon/commit/84c61bdbce8fa8dcbcd9fa93891dad0841a1b0ce)して、トークナイザーにKuromojiを使うようにします。ついでに`icu_normalizer`で規格化をするようにもしてみました (参考: [Elasticsearch 日本語形態素解析のための文字列正規化の重要性](https://medium.com/hello-elasticsearch/elasticsearch-c98fd9ce6a18)):
 
 ```ruby
 class StatusesIndex < Chewy::Index
