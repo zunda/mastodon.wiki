@@ -76,5 +76,6 @@ Elasticsearch::Transport::Transport::ServerError: [429] {"error_id":"f0836083-44
 $ heroku config:set ES_ENABLED=true -a $APP_NAME
 ```
 
+![](https://s3.amazonaws.com/zundan-mastodon/media_attachments/files/000/076/718/original/b0a8513c1e0a404d.png)
 
 https://github.com/zunda/mastodon/commit/84c61bdbce8fa8dcbcd9fa93891dad0841a1b0ce
