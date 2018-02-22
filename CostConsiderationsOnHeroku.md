@@ -56,9 +56,9 @@ Hobby DevプランのHeroku Redisには同時接続数が20以内という制限
 | 項目 | 設定ファイル | config var | 内容 |
 |---|---|---|--:|
 | Puma worker(プロセス)数 | ` config/puma.rb` | `WEB_CONCURRENCY` | 1 |
-| Puma スレッド数 | ` config/puma.rb` | `MAX_THREADS` | 3 |
+| Puma スレッド数 | ` config/puma.rb` | `MAX_THREADS` | 2 |
 | Pumaからのデータベース接続数 | `config/database.yml` | `DB_POOL` | 6 |
-| Sidekiq スレッド数 | `Procfile`で`sidekiq -c ${SIDEKIQ_THREADS:-5}` | `SIDEKIQ_THREADS` | 1 |
+| Sidekiq スレッド数 | `Procfile`で`sidekiq -c ${SIDEKIQ_THREADS:-5}` | `SIDEKIQ_THREADS` | 2 |
 | npm worker数 | `streaming/index.js` | `STREAMING_CLUSTER_NUM` | 3 |
 
 ## Amazon S3: $0.22 (無料期間内)
