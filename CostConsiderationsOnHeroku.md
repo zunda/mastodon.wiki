@@ -30,9 +30,11 @@ heroku ps:scale web=1 worker=0
 して、下記のような[Procfile](https://github.com/zunda/mastodon/blob/zunda-ninja-on-heroku/Procfile)で1 dynoに詰めて運用しています。
 
 ```
-web: puma -C config/puma.rb & sidekiq & wait
+web: puma -C config/puma.rb & sidekiq & wait-n
 release: rake db:migrate
 ```
+
+2018年2月21日ごろから使用メモリ量が少し増えたようです。トラフィックの変化がないのにCPU負荷が増えていたので、スレッド数をすこし下げてみました。
 
 なお、`release:`の行を書いておくと[デプロイのたびに実行してくれます](https://devcenter.heroku.com/articles/release-phase)。
 
