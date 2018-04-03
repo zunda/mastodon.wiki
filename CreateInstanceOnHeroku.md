@@ -13,8 +13,10 @@ heroku buildpacks:add heroku/nodejs -a $APP_NAME
 heroku buildpacks:add heroku/ruby -a $APP_NAME
 heroku addons:create heroku-postgresql -a $APP_NAME
 heroku addons:create heroku-redis -a $APP_NAME
-heroku config:set SMTP_FROM_ADDRESS=notifications@localhost -a $APP_NAME
+heroku config:set SMTP_FROM_ADDRESS=notifications@localhost ES_ENABLED=false -a $APP_NAME
 ```
+
+2.3.3の次のバージョンから、デフォルトでElasticSearchが有効になるようになりました。Herokuで構築する時には[明示的に作業する](InstanceWithElasticsearch)必要があるので、最初は無効にしておくのが良さそうです。
 
 PapertrailかLogentriesなども付けておくとよい。
 
