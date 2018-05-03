@@ -14,6 +14,7 @@ heroku buildpacks:add heroku/ruby -a $APP_NAME
 heroku addons:create heroku-postgresql -a $APP_NAME
 heroku addons:create heroku-redis -a $APP_NAME
 heroku config:set SMTP_FROM_ADDRESS=notifications@localhost -a $APP_NAME
+heroku config:set OTP_SECRET=`ruby -r securerandom -e 'puts SecureRandom.hex(64)'` -a $APP_NAME
 ```
 
 PapertrailかLogentriesなども付けておくとよい。
@@ -47,7 +48,6 @@ heroku config:set \
   LOCAL_DOMAIN=$APP_NAME.herokuapp.com \
   PAPERCLIP_SECRET=`heroku run rails secret -a $APP_NAME` \
   SECRET_KEY_BASE=`heroku run rails secret -a $APP_NAME` \
-  OTP_SECRET=`heroku run rails secret -a $APP_NAME` \
   `heroku run rake mastodon:webpush:generate_vapid_key -a $APP_NAME` \
   -a $APP_NAME
 ```
