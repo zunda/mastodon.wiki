@@ -46,13 +46,11 @@ heroku run rails db:migrate -a $APP_NAME
 heroku config:set \
   HEROKU=true \
   LOCAL_DOMAIN=$APP_NAME.herokuapp.com \
-  PAPERCLIP_SECRET=`heroku run rails secret -a $APP_NAME` \
-  SECRET_KEY_BASE=`heroku run rails secret -a $APP_NAME` \
+  PAPERCLIP_SECRET=`ruby -r securerandom -e 'puts SecureRandom.hex(64)'` \
+  SECRET_KEY_BASE=`ruby -r securerandom -e 'puts SecureRandom.hex(64)'` \
   `heroku run rake mastodon:webpush:generate_vapid_key -a $APP_NAME` \
   -a $APP_NAME
 ```
-
-- [ ] シークレットのもっと良い取得方法
 
 ## ユーザー登録
 Dynoをスケールする
