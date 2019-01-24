@@ -6,3 +6,5 @@ HerokuでMastodonの (1アカウント) インスタンスを運用する場合�
 - [HerokuでMastodonインスタンスを運用する費用について](CostConsiderationsOnHeroku)
 - [HerokuのMastodonインスタンスを廃棄する](TearDownInstanceOnHeroku)
 - [Herokuでの運用について細かいこと](DetailsInRunningOnHeroku2017) 2017年版
+
+- [Mastodonのテストを走らせる](https://gist.github.com/zunda/aa6870d0f9f68e705d54d1fa882b0cc0)
