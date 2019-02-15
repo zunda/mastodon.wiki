@@ -8,7 +8,13 @@
   - 1057ステータスの投稿があり、
 - 457インスタンスと接続されていて、
 
-います。
+います。2019年2月15日には、
+
+- 389アカウントをフォローし、
+- 540アカウントからフォローされ、
+- 21010ステータスの投稿
+
+まで成長しました。
 
 ## Dyno: $7/月
 Mastodonはweb (Puma)、worker (Sidekiq)それぞれ1 dynoを割り当てるようにコードが書かれています。Herokuでは、CPU負荷よりもメモリが主な制限になっているようです。Pumaのプロセスあたりのスレッド数を5から3にすることで、PumaとSidekiqをメモリ512MBのdyno 1台に詰め込むことができました。
@@ -42,13 +48,11 @@ release: rake db:migrate
 
 [Stream API用のDyno](CreateInstanceOnHeroku#streaming-api%E3%81%AE%E6%9C%89%E5%8A%B9%E5%8C%96)はタイムラインを眺めている時のみ必要なので、Free dynoでオートスケールもどきしてみます。
 
-## Heroku Postgres: $9/月
-HobbyプランのHeroku Postgresはデータの行数に制限があります。下記のプロットは運用を始めてから1週間ちょっとの間の行数の変化です。これより、しばらくの間はHobby-basicプランでの運用を続けることができそうです。
+## Heroku Postgres: $50/月
 
 - 無料のHobby-devプランの制限10,000行を超えたのは1週間弱のことでした
-- 現在の行数の増加は1日あたり3,400行程度です。Hobby-basicプランの制限10,000,000行に達するには8年程度かかりそうです
-
-![plot](https://zundan-mastodon.s3.amazonaws.com/media_attachments/files/000/000/592/original/eb7ee29c9560f222.png)
+- 現在の行数の増加は1日あたり3,400行程度です。Hobby-basicプラン($9/月)の制限10,000,000行に達するには8年程度かかりそうです
+- 2019年2月15日に10,000,000行に到達しました。8年とか書いたの誰だよw Standard-0プラン($50/月)に[移行しました](https://mastodon.zunda.ninja/@zundan/101598034343085307)。
 
 ## Heroku Reids: 無料
 Hobby DevプランのHeroku Redisには同時接続数が20以内という制限があります(Heroku PostgresのHobbyプランでも同様です)。Puma、Sidekiq、npmをデフォルトのプロセス・スレッド数で稼働させると若干足りないので、Sidekiqのスレッド数をデフォルトより減らしてあります。
