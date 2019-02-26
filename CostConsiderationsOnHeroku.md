@@ -54,7 +54,7 @@ release: rake db:migrate
 - 現在の行数の増加は1日あたり3,400行程度です。Hobby-basicプラン($9/月)の制限10,000,000行に達するには8年程度かかりそうです
 - 2019年2月15日に10,000,000行に到達しました。8年とか書いたの誰だよw Standard-0プラン($50/月)に[移行しました](https://mastodon.zunda.ninja/@zundan/101598034343085307)。
 
-## Heroku Reids: 無料
+## Heroku Redis: 無料
 Hobby DevプランのHeroku Redisには同時接続数が20以内という制限があります(Heroku PostgresのHobbyプランでも同様です)。Puma、Sidekiq、npmをデフォルトのプロセス・スレッド数で稼働させると若干足りないので、Sidekiqのスレッド数をデフォルトより減らしてあります。
 
 これも含めてconfig varは下記のようにしてあります。
