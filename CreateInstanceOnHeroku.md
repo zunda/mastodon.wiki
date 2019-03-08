@@ -318,32 +318,6 @@ git add Procfile
 git commit -m 'Start streaming service'
 ```
 
-`.profile.d/mastodon-nodejs-dataurl.sh`として下記の内容のファイルを作成して、
-
-```
-# Obtain info from DATABASE_URL
-set -- `echo $DATABASE_URL | sed 's/[:/@]/ /g'`
-export DB_USER=$2
-export DB_PASS=$3
-export DB_NAME=$6
-export DB_HOST=$4
-export DB_PORT=$5
-
-# Obtain info from REDIS_URL
-set -- `echo $REDIS_URL | sed 's/[:/@]/ /g'`
-export REDIS_HOST=$4
-export REDIS_PORT=$5
-export REDIS_PASSWORD=$3
-```
-
-レポジトリに加える。
-
-```
-chmod +x .profile.d/mastodon-nodejs-dataurl.sh
-git add .profile.d/mastodon-nodejs-dataurl.sh
-git commit -m 'Obtain redis connection information from DATABASE_URL and REDIS_URL'
-```
-
 このレポジトリを新しく作ったアプリケーションにデプロイする。手元では、ブランチを作成してそこにpushし、GitHub syncでそのブランチからコードをデプロイしています。
 
 Streaming APIに新しく作ったアプリケーションを使うように設定する。
@@ -351,6 +325,7 @@ Streaming APIに新しく作ったアプリケーションを使うように設�
 ```
 heroku config:set STREAMING_API_BASE_URL=wss://$STREAMING_APP_NAME.herokuapp.com -a $APP_NAME
 ```
+
 # Heroku Buttonを使う
 Heroku Buttonでデプロイすることもできます。
 
