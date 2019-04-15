@@ -1,91 +1,86 @@
 [Heroku](https://www.heroku.com/)にクレジットカードを登録してあるアカウントを持っている場合の手順をまとめてみます。
 
-Heroku Buttonを使う手順、または、Heroku CLIを使う手順に従ってデプロイして、必要なら追加の設定もしてください。S3の設定をしないとdynoの再起動とともにメディアファイルが消えてしまいます。継続して運用する見込みならインスタンスの存在を広く知らせる前にファイルストアの設定をしておいた方が良さそうです。なお、現在のところ[アプリケーション1つではStreaming APIは動作しません](https://github.com/tootsuite/mastodon/issues/1119)。下記のStreaming APIの有効化の項のように2つめのアプリケーションを作成することで対応できます。
-
----
-
-2018-07-24現在、Heroku-18スタックでビルドしたMastodonで、PumaがPostgresに接続しようとするとSEGVによってクラッシュしてしまう現象が確認されています。とりあえずの回避策としては、Heroku-16スタックでビルドしてからHeroku-18スタックに移行してビルドしなおすという手順があります。
-
----
-
 # Heroku CLIとgitコマンドを使ってデプロイする
 ## Herokuアプリの準備
+Herokuアプリを作成し`assets:precompile`に必要なconfig varを設定します。
+
+`export HEROKU_APP=<アプリ名>`しておくことで、Heroku CLIに`-a`オプションを渡す必要がなくなります。
 
 ```
-APP_NAME=<希望のアプリ名>
-heroku create $APP_NAME
-heroku buildpacks:add https://github.com/heroku/heroku-buildpack-apt -a $APP_NAME
-heroku buildpacks:add heroku/nodejs -a $APP_NAME
-heroku buildpacks:add heroku/ruby -a $APP_NAME
-heroku addons:create heroku-postgresql -a $APP_NAME
-heroku addons:create heroku-redis -a $APP_NAME
-heroku config:set SMTP_FROM_ADDRESS=notifications@localhost -a $APP_NAME
-heroku config:set OTP_SECRET=`ruby -r securerandom -e 'puts SecureRandom.hex(64)'` -a $APP_NAME
+export HEROKU_APP=<希望のアプリ名>
+heroku create $HEROKU_APP
+heroku buildpacks:add https://github.com/heroku/heroku-buildpack-apt
+heroku buildpacks:add heroku/nodejs
+heroku buildpacks:add heroku/ruby
+heroku addons:create heroku-postgresql
+heroku addons:create heroku-redis
+heroku config:set OTP_SECRET=`ruby -r securerandom -e 'puts SecureRandom.hex(64)'`
 ```
 
-PapertrailかLogentriesなども付けておくとよい。
+アプリケーションログの保存にPapertrailかLogentriesなどのadd-onも付けておくとよいでしょう。
 
 ## デプロイ
+コードをHerokuにデプロイします。
 
-コードをデプロイする。例えばv1.6.1を使い、ワーキングコピーでは`heroku-branch`ブランチで管理するなら、
+例えばv2.8.0タグを使い、ワーキングコピーでは`heroku-branch`ブランチで管理するなら、
 
 ```
-VERSION=v1.6.1
+VERSION=v2.8.0
 git clone https://github.com/tootsuite/mastodon.git
 cd mastodon
-heroku git:remote -a $APP_NAME
+heroku git:remote
 git checkout -b heroku-branch refs/tags/$VERSION
 git push heroku heroku-branch:master
 ```
 
 `git push`コマンドでHerokuへのコードのデプロイとHerokuでのアプリケーションのビルドが行われます。数分かかるのでしばらく待ちます。うまくいかなかった場合には端末にエラーメッセージが表示されているかもしれません。
 
-データベースのマイグレーション
+データベースの初期設定をします。
 
 ```
-heroku run rails db:migrate -a $APP_NAME
+heroku run rails db:migrate
 ```
 
-アプリケーションの設定
+アプリケーションの設定をします。
+
+`LOCAL_DOMAIN`には、カスタムドメインを利用する場合にはそれを設定します。
 
 ```
 heroku config:set \
   HEROKU=true \
-  LOCAL_DOMAIN=$APP_NAME.herokuapp.com \
-  PAPERCLIP_SECRET=`ruby -r securerandom -e 'puts SecureRandom.hex(64)'` \
+  LOCAL_DOMAIN=$HEROKU_APP.herokuapp.com \
+  SMTP_FROM_ADDRESS=notifications@localhost \
   SECRET_KEY_BASE=`ruby -r securerandom -e 'puts SecureRandom.hex(64)'` \
-  `heroku run rake mastodon:webpush:generate_vapid_key -a $APP_NAME` \
-  -a $APP_NAME
+  `heroku run rake mastodon:webpush:generate_vapid_key`
 ```
 
 ## ユーザー登録
+最初のユーザーをadminとして登録します。初期パスワードは端末に表示されます。
+
+```
+heroku run tootctl accounts create \
+  <表示名> \
+  --email <メールアドレス> \
+  --confirmed \
+  --role admin
+```
+
 Dynoをスケールする
 
 ```
-heroku ps:scale web=1 worker=1 -a $APP_NAME
+heroku ps:scale web=1 worker=1
 ```
 
-[Railsコンソールを使ってユーザー登録とメールアドレスの確認をする](https://github.com/tootsuite/documentation/blob/70bddee7d301e125447630e2b387d4f4abd3d813/Running-Mastodon/Administration-guide.md#creating-users-while-registration-is-closed)
+ここまででMastodonを使ってみることができるはずです。
 
 ```
-heroku run rails c -a $APP_NAME
-account = Account.create!(username: '<ユーザーID>')
-user = User.create!(email: '<メールアドレス>', password: '<パスワード>', account: account)
-user.confirm
-account.save!
-user.save!
+heroku open
 ```
 
-自分を管理者にする
-
-```
-heroku run rails mastodon:make_admin USERNAME=<ユーザーID> -a $APP_NAME
-```
-
-ここまででMastodonを使ってみることができるはずです。とりあえず下記のコマンドでMastodonを開き、Log inのリンクからログインしてみてください。アップロードされたファイルはDynoの再起動で消えちゃうので注意してください。
+でMastodonを開き、Log inのリンクからログインしてみてください。アップロードされたファイルはDynoの再起動で消えちゃうので注意してください。
 
 # うまくいかない時は
-アプリケーションのログを見ながらアクセスしてみる
+アプリケーションのログを見ながらアクセスしてみるとエラーを確認できるかもしれません。
 
 ```
 heroku logs -t -a $APP_NAME
@@ -96,8 +91,6 @@ heroku logs -t -a $APP_NAME
 Mastodonはデフォルトではdynoのファイルシステムにアイコンやメディアなどのファイルを格納します。これらのファイルは1日に1度のdynoの再起動の際に消えてしまいます。
 
 Amazon S3のバケットを作成し、そこにファイルを格納するようにします。著者はAWSについて詳しくないので下記の記述には誤りや危険な設定が含まれる可能性があります。気づいたことがあればお知らせください。
-
-- [ ] S3のホスト名をカスタムドメインのCNAMEのターゲットにすることで、将来メディアファイルの実体を移動できるようにならないか確認する
 
 ### バケットの作成
 https://aws.amazon.com/ からログインし、[AWS Management Console](https://console.aws.amazon.com/console/)に進み、AWS servicesからS3を検索し、クリックして、
@@ -156,13 +149,13 @@ Access key IDとSecret access keyが表示されている状態で次に進み�
 Config varを設定します。`S3_HOSTNAME`はリージョンによって異なるかもしれません。下記の例は`us-east-1`のものです。
 
 ```
-$ heroku config:set S3_ENABLED=true -a $APP_NAME
-$ heroku config:set S3_BUCKET=<バケット名> -a $APP_NAME
-$ heroku config:set AWS_ACCESS_KEY_ID=<作成したIAMユーザーのものをペースト> -a $APP_NAME
-$ heroku config:set AWS_SECRET_ACCESS_KEY=<作成したIAMユーザーのものをペースト> -a $APP_NAME
-$ heroku config:set S3_REGION=<us-east-1などのリージョン名> -a $APP_NAME
-$ heroku config:set S3_PROTOCOL=https -a $APP_NAME
-$ heroku config:set S3_HOSTNAME=s3.amazonaws.com -a $APP_NAME
+$ heroku config:set S3_ENABLED=true
+$ heroku config:set S3_BUCKET=<バケット名>
+$ heroku config:set AWS_ACCESS_KEY_ID=<作成したIAMユーザーのものをペースト>
+$ heroku config:set AWS_SECRET_ACCESS_KEY=<作成したIAMユーザーのものをペースト>
+$ heroku config:set S3_REGION=<us-east-1などのリージョン名>
+$ heroku config:set S3_PROTOCOL=https
+$ heroku config:set S3_HOSTNAME=s3.amazonaws.com
 ```
 
 ここまででアイコンやメディアファイルがS3に保存されるようになったはずです。Mastodonから何かアップロードし、AWSのS3のコンソールから確認してみてください。
@@ -172,8 +165,6 @@ $ heroku config:set S3_HOSTNAME=s3.amazonaws.com -a $APP_NAME
 [Bucketterアドオン](https://elements.heroku.com/addons/bucketeer)が利用できるかもしれません。$5/月から。
 
 ## ソースコードへのリンク
-(1.6.0以降)
-
 MastodonはAGPLでライセンスされているので、利用者の求めがあればソースコードを提供する必要があります。コードにインスタンス独自の改修をしている場合には、公開レポジトリへのリンクを公開しておくと良いかもしれません。下記のようなイニシャライザを例えば`config/initializer/source.rb`として追加しておくことで、`/about`や`/about/more`で閲覧できるページ下部の「ソースコード」へのリンクが指定したものになります。
 
 ```
@@ -182,7 +173,7 @@ module Mastodon
   module Version
     module_function
     def source_base_url
-      'https://github.com/ユーザー名/mastodon'
+      'https://github.com/<ユーザー名>/mastodon'
     end
   end
 end
@@ -233,13 +224,11 @@ task 'assets:precompile' => ['source:version']
 ```
 
 ## メールの設定
-`rails mastodon:confirm_email`コマンドを使う場合にはこの作業は不要です。
-
-ここではMailgunを使ってみています。
+ここではMailgunを使ってみます。
 
 ```
-heroku addons:create mailgun -a $APP_NAME
-heroku addons:open mailgun -a $APP_NAME
+heroku addons:create mailgun
+heroku addons:open mailgun
 ```
 
 電話番号を入力してアカウントを認証してもらい、一番下のAuthorized RecipientsにMastodonのユーザー登録に利用するメールアドレスを追加し、ベリファイしておく。
@@ -247,9 +236,9 @@ heroku addons:open mailgun -a $APP_NAME
 Config varを設定する
 
 ```
-$ heroku config:set SMTP_FROM_ADDRESS=<メールアドレス>  -a $APP_NAME
+$ heroku config:set SMTP_FROM_ADDRESS=<メールアドレス> 
 $ for v in SMTP_SERVER SMTP_PORT SMTP_LOGIN SMTP_PASSWORD; do
-  heroku config:set $v=`heroku config:get MAILGUN_$v -a $APP_NAME` -a $APP_NAME
+  heroku config:set $v=`heroku config:get MAILGUN_$v`
 done
 ```
 
@@ -257,7 +246,7 @@ done
 下記のコマンドで、カスタムドメインを使ってアプリケーションにアクセスできるようになります。
 
 ```
-heroku domains:add <インスタンスのFQDN> -a $APP_NAME
+heroku domains:add <インスタンスのFQDN>
 ```
 
 ### DNSの設定
@@ -270,27 +259,28 @@ heroku domains:add <インスタンスのFQDN> -a $APP_NAME
 [Automated Certificate Management](https://devcenter.heroku.com/articles/automated-certificate-management)を利用する場合には、Hobby以上のdynoを利用する必要があります (dynoの稼働時間に比例した料金がかかります)
 
 ```
-heroku ps:type hobby -a $APP_NAME
-heroku certs:auto:enable -a $APP_NAME
+heroku ps:type hobby
+heroku certs:auto:enable
 ```
 
 しばらくして、下記のコマンドが`OK`を表示するようになれば、HTTPSでのアクセスが可能です。
 
 ```
-heroku certs:auto -a $APP_NAME
+heroku certs:auto
 ```
 
 下記でMastodonがHTTP経由のアクセスをHTTPSにリダイレクトします。自ドメインの設定も直しておく。
 
 ```
-heroku config:set LOCAL_HTTPS=true -a $APP_NAME
-heroku config:set LOCAL_DOMAIN=<インスタンスのFQDN> -a $APP_NAME
+heroku config:set LOCAL_HTTPS=true
+heroku config:set LOCAL_DOMAIN=<インスタンスのFQDN>
 ```
 
 ## Streaming APIの有効化
 Mastodonではブラウザのリアルタイムに近い更新にNode.jsによって実装されているstreaming APIを利用します。上記で作成したアプリケーションではリクエストはRailsが処理しますので、streaming APIが利用できません。下記のように2つめのアプリケーションを作成してリクエストをそちらに送ることで対応できます。(ActionCableを使うようにコードを書き換えられればいいのかな？)
 
 ```
+APP_NAME=<上記で作成したアプリ名>
 STREAMING_APP_NAME=<上記とは違う、希望のアプリ名>
 heroku create $STREAMING_APP_NAME
 heroku buildpacks:add heroku/nodejs -a $STREAMING_APP_NAME
@@ -326,48 +316,7 @@ Streaming APIに新しく作ったアプリケーションを使うように設�
 heroku config:set STREAMING_API_BASE_URL=wss://$STREAMING_APP_NAME.herokuapp.com -a $APP_NAME
 ```
 
-# Heroku Buttonを使う
-Heroku Buttonでデプロイすることもできます。
-
-## デプロイ
-https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Heroku-guide.md のHeroku Buttonを押し、
-- `App Name`を希望のアプリ名に
-- `S3_ENABLED`を`false`に
-- `LOCAL_DOMAIN`を`<アプリ名>.herokuapp.com`に
-- `SMTP_FROM_ADDRESS`を`notifications@localhost`に
-
-変更して、Deployボタンを押す。
-
-Manage appボタンからダッシュボードを開き、Dyno formationからConfigure Dynosをたどり、worker dynoをONにする。
-
-## ユーザー登録
-デプロイできたら、Viewボタンを押してアプリケーションを開き、自分のユーザー名、メールアドレス、パスワードを登録する。
-
-メールアドレスの確認。(追加の設定にあるメールの設定作業をしておけば、メールを受信して確認することもできます。)
-
-```
-heroku run rails mastodon:confirm_email USER_EMAIL=<メールアドレス> -a <アプリ名>
-```
-
-[Railsコンソールを使ってユーザー登録とメールアドレスの確認をする](https://github.com/tootsuite/documentation/blob/70bddee7d301e125447630e2b387d4f4abd3d813/Running-Mastodon/Administration-guide.md#creating-users-while-registration-is-closed)こともできます
-
-```
-heroku run rails c -a $APP_NAME
-account = Account.create!(username: 'ユーザー名')
-user = User.create!(email: 'メールアドレス', password: 'パスワード', account: account)
-user.confirm
-account.save!
-user.save!
-```
-
-自分を管理者にする
-
-```
-heroku run rails mastodon:make_admin USERNAME=<ユーザー名> -a <アプリ名>
-```
-
-ここまででMastodonを使ってみることができるはずです。アップロードされたファイルはDynoの再起動で消えちゃうので注意。
-
 # 参考文献
+- https://docs.joinmastodon.org/administration/
 - https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Heroku-guide.md
 - https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Administration-guide.md
