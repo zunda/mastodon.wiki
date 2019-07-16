@@ -14,6 +14,7 @@ heroku buildpacks:add heroku/nodejs
 heroku buildpacks:add heroku/ruby
 heroku addons:create heroku-postgresql
 heroku addons:create heroku-redis
+heroku config:set BIND=0.0.0.0
 heroku config:set OTP_SECRET=`ruby -r securerandom -e 'puts SecureRandom.hex(64)'`
 ```
 
