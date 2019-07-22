@@ -14,7 +14,6 @@ heroku buildpacks:add heroku/nodejs
 heroku buildpacks:add heroku/ruby
 heroku addons:create heroku-postgresql
 heroku addons:create heroku-redis
-heroku config:set BIND=0.0.0.0
 heroku config:set OTP_SECRET=`ruby -r securerandom -e 'puts SecureRandom.hex(64)'`
 ```
 
@@ -316,6 +315,8 @@ Streaming APIに新しく作ったアプリケーションを使うように設�
 ```
 heroku config:set STREAMING_API_BASE_URL=wss://$STREAMING_APP_NAME.herokuapp.com -a $APP_NAME
 ```
+
+Puma、Sidekiq、Nodeのプロセス数やスレッド数によっては、PostgreSQLやRedisへの接続数がプランの制限を超える可能性がある。その場合は適宜調整する。
 
 # 参考文献
 - https://docs.joinmastodon.org/administration/
