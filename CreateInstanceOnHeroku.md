@@ -65,6 +65,12 @@ heroku run tootctl accounts create \
   --role admin
 ```
 
+必要な場合には、念のためアカウントの登録はできないようにしておきます:
+
+```
+heroku run tootctl settings registrations close
+```
+
 Dynoをスケールする
 
 ```
