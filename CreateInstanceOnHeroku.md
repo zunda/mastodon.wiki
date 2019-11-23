@@ -14,10 +14,13 @@ heroku buildpacks:add heroku/nodejs
 heroku buildpacks:add heroku/ruby
 heroku addons:create heroku-postgresql
 heroku addons:create heroku-redis
-heroku config:set OTP_SECRET=`ruby -r securerandom -e 'puts SecureRandom.hex(64)'`
+heroku config:set OTP_SECRET=`ruby -r securerandom -e 'puts SecureRandom.hex(64)'` \
+    LOCAL_DOMAIN=$HEROKU_APP.herokuapp.com
 ```
 
-アプリケーションログの保存にPapertrailかLogentriesなどのadd-onも付けておくとよいでしょう。
+アセットのプリコンパイルの時に`OTP_SECRET`が設定されている必要があるようです。データベースの初期設定の時にドメイン名でインスタンスアカウントが作られるので`LOCAL_DOMAIN`も先に設定しておきます。カスタムドメインを利用する予定ならそちらを設定しましょう。
+
+アプリケーションログの保存にPapertrailかLogentriesなどのログ収集add-onも付けておくとよいでしょう。
 
 ## デプロイ
 コードをHerokuにデプロイします。
@@ -48,7 +51,6 @@ heroku run rails db:migrate
 ```
 heroku config:set \
   HEROKU=true \
-  LOCAL_DOMAIN=$HEROKU_APP.herokuapp.com \
   SMTP_FROM_ADDRESS=notifications@localhost \
   SECRET_KEY_BASE=`ruby -r securerandom -e 'puts SecureRandom.hex(64)'` \
   `heroku run rake mastodon:webpush:generate_vapid_key`
