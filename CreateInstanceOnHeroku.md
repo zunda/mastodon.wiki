@@ -46,8 +46,6 @@ heroku run rails db:migrate
 
 アプリケーションの設定をします。
 
-`LOCAL_DOMAIN`には、カスタムドメインを利用する場合にはそれを設定します。
-
 ```
 heroku config:set \
   HEROKU=true \
