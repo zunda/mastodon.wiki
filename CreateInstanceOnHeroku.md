@@ -169,6 +169,19 @@ $ heroku config:set S3_HOSTNAME=s3.amazonaws.com
 
 [Bucketterアドオン](https://elements.heroku.com/addons/bucketeer)が利用できるかもしれません。$5/月から。
 
+### CORSヘッダの設定
+MastodonのWebUIからJavaScriptによってリソースを読み込むことができるよう、`Allow-Access-Control-Allow-Methods`と`Access-Control-Allow-Origin`レスポンスヘッダを追加します。AWSにログインし、S3のダッシュボードからPermissions-CORS Configurationと進んで、下記のようなXMLを入力してSaveボタンをクリックしてください。
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+<CORSRule>
+    <AllowedOrigin>*</AllowedOrigin>
+    <AllowedMethod>GET</AllowedMethod>
+</CORSRule>
+</CORSConfiguration>
+```
+
 ## ソースコードへのリンク
 MastodonはAGPLでライセンスされているので、利用者の求めがあればソースコードを提供する必要があります。コードにインスタンス独自の改修をしている場合には、公開レポジトリへのリンクを公開しておくと良いかもしれません。下記のようなイニシャライザを例えば`config/initializer/source.rb`として追加しておくことで、`/about`や`/about/more`で閲覧できるページ下部の「ソースコード」へのリンクが指定したものになります。
 
