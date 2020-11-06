@@ -23,7 +23,7 @@ Mastodonはweb (Puma)、worker (Sidekiq)それぞれ1 dynoを割り当てるよ�
 というわけで`Procfile`:
 
 ```
-web: [ "$RUN_STREAMING" != "true" ] && puma -C config/puma.rb & [ "$RUN_WORKER" == "true" ] && sidekiq -c ${SIDEKIQ_THREADS:-5} & [ "$RUN_STREAMING" == "true" ] && npm start & wait
+web: if [ "$RUN_STREAMING" != "true" ]; then BIND=0.0.0.0 puma -C config/puma.rb & fi; if [ "$RUN_WORKER" == "true" ]; then sidekiq -c ${SIDEKIQ_THREADS:-5} & fi; if [ "$RUN_STREAMING" == "true" ]; then BIND=0.0.0.0 node ./streaming & fi; wait -n; kill -SIGTERM -$$; wait
 worker: sidekiq -c ${SIDEKIQ_THREADS:-5}
 release: if [ "$RUN_STREAMING" != "true" ]; then rake db:migrate; else echo Not migrating on this app; fi
 ```
@@ -33,9 +33,13 @@ release: if [ "$RUN_STREAMING" != "true" ]; then rake db:migrate; else echo Not 
 - `RUN_STREAMING`: `true`のときはこのアプリケーションでは`npm start`します。そうではない場合には`puma`を走らせます
 - `RUN_WORKER`: `true`のときはweb dynoで`sidekiq`も起動します
 
+`puma`や`sidekiq`をバックグラウンドで起動しておき、いずれかのプロセスが停止してしまった場合には`wait -n`から`kill`に制御が進みすべてのプロセスに`SIGTERM`を送ることでdynoを再起動します。
+
 `worker` dynoではいつでも`sidekiq`を走らせます。必要な時だけスケールアップします。
 
 `release` dynoではデプロイのときに`rake db:migrate`を走らせます。`RUN_STREAMING`が`true`になっているアプリでは何もしません。
+
+`.profile`として下記を書いておき、シェルがdynoのメインプロセスになった場合、`SIGTERM`によってdynoが即座に停止してしまわないようにします。
 
 ### プロセス数とスレッド数
 プロセス数とスレッド数の設定は、`Procfile`でコマンドラインオプションとして伝えているものと、アプリケーションのコードで受けているものがあります。`STREAMING_CLUSTER_NUM`はストリーミング用のアプリケーションに設定してあります。
