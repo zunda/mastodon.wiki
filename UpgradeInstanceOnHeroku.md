@@ -1,3 +1,5 @@
+日常の更新手順はスクリプトにまとめておくのも良いでしょう https://gist.github.com/zunda/2189218dbf77e7f22c99094c567813a5
+
 # データベースを更新する
 Hobby-devプランのHeroku Postgresは10000行までしか保存できないという制限があります。プラットフォームが行数の超過に気づくと書き込みができなくなります。その前にHobby-basicに移行しましょう。Hobby-basicのHeroku Postgresは、執筆現在、$9/月かかります。
 
