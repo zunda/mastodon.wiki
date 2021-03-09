@@ -316,7 +316,7 @@ heroku config:set STREAMING_CLUSTER_NUM=5 -a $STREAMING_APP_NAME
 Mastodonのコードのうち、Procfileを下記のように書き換えて、
 
 ```
-web: npm start
+web: node ./streaming
 ```
 
 レポジトリに登録する。
