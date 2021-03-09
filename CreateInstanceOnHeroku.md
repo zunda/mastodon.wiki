@@ -312,6 +312,11 @@ heroku addons:attach $APP_NAME::REDIS --as REDIS -a $STREAMING_APP_NAME
 heroku config:set STREAMING_CLUSTER_NUM=5 -a $STREAMING_APP_NAME
 ```
 
+最近のnodeでは自己署名証明書を提示するPostgreSQLサーバへは`ERR! Error: self signed certificate`というエラーを記録して接続を拒否します。これを避けるには、[このようにして環境変数で自己証明書を受け入れるようにコードを変更](https://github.com/zunda/mastodon/commit/54a3dd4139958ae0870f83be19c205680dab9a94)してそのようにconfig varを設定しておくこともできます。
+
+```
+heroku config:set DB_SSLMODE=ssl_noverify -a $STREAMING_APP_NAME
+```
 
 Mastodonのコードのうち、Procfileを下記のように書き換えて、
 
