@@ -43,13 +43,12 @@ git push heroku heroku-branch:master
 heroku run rails db:migrate
 ```
 
-アプリケーションの設定をします。
+アプリケーションの設定をします。`SECRET_KEY_BASE`はプラットフォーム側で設定してくれるようです。
 
 ```
 heroku config:set \
   HEROKU=true \
   SMTP_FROM_ADDRESS=notifications@localhost \
-  SECRET_KEY_BASE=`ruby -r securerandom -e 'puts SecureRandom.hex(64)'` \
   `heroku run rake mastodon:webpush:generate_vapid_key`
 ```
 
