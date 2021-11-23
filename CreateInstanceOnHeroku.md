@@ -49,7 +49,7 @@ heroku run rails db:migrate
 heroku config:set \
   HEROKU=true \
   SMTP_FROM_ADDRESS=notifications@localhost \
-  `heroku run rake mastodon:webpush:generate_vapid_key`
+  `heroku run rake mastodon:webpush:generate_vapid_key | grep ^VAPID_`
 ```
 
 ## ユーザー登録
