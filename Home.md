@@ -11,3 +11,7 @@ HerokuでMastodonの (1アカウント) サーバーを運用する場合の手�
 
 - [Mastodonのrspecを走らせられるようにする](https://gist.github.com/zunda/aa6870d0f9f68e705d54d1fa882b0cc0)
 - [macOSでお手軽Mastodon開発](https://qiita.com/zunda/items/5f8a0a8ee1e7c297dcd4)
+
+その他
+
+- [Mastodonどうしのお話を盗み聞きしてみる](https://qiita.com/zunda/items/c4d668a75712d88e005c)
