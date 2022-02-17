@@ -1,5 +1,3 @@
-日常の更新手順はスクリプトにまとめておくのも良いでしょう https://gist.github.com/zunda/2189218dbf77e7f22c99094c567813a5
-
 # データベースを更新する
 Hobby-devプランのHeroku Postgresは10000行までしか保存できないという制限があります。プラットフォームが行数の超過に気づくと書き込みができなくなります。その前にHobby-basicに移行しましょう。Hobby-basicのHeroku Postgresは、執筆現在、$9/月かかります。
 
@@ -47,7 +45,13 @@ git push heroku heroku-branch:master
 また、下記の様にPipelinesを使うと作業を省力化できます。
 
 ## Pipelinesを使う
-- [ ] 書く
+日常のコードの更新の省力化のため、Piplinesを設定しました。Staging段にはpush先のブランチごとにアプリを設定して、テストの時にはProduction段に置いてあるストリーミング用のアプリだけにpromotionをします。テストがうまくいけば、本番用のPuma+Sidekiqアプリとストリーミング用のアプリにpromotionをします。
+
+<img width="812" alt="Screen Shot 2022-02-17 at 00 37 28" src="https://user-images.githubusercontent.com/30968/154381757-b545f8df-0ad7-435d-9c0a-b5d78fee427b.png">
+
+手元でのgitの操作も含めて、シェルスクリプトで操作しています。諸々確認してCtrl-Dをタイプすると次に進みます。
+
+https://gist.github.com/zunda/2189218dbf77e7f22c99094c567813a5
 
 ## Heroku Buttonを使った場合
 Heroku Buttonでアプリケーションを作成した場合にはそのままではコードを更新することができません。
