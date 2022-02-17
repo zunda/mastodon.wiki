@@ -96,6 +96,10 @@ Hobby DevプランのHeroku Redisには同時接続数が20以内という制限
 | $0.023/GB first 50TB/month | 0 | $0.00 | 3.5682 GB-Mo | $0.08 | 55.228 GB-Mo | $1.27 |
 | 合計 | --- | $0.05 | --- | $0.22 | --- | $1.56 |
 
+リモートからキャッシュしているメディアの古いものを消すことで保管費用を節約できます。[Advanced Scheduler](https://elements.heroku.com/addons/advanced-scheduler)で毎週`tootctl media remove`を実行しています。無料プランでは合計100回まで実行してもらえそうです。
+
+<img width="593" alt="Screen Shot 2022-02-17 at 00 49 01" src="https://user-images.githubusercontent.com/30968/154382905-4498f45c-f73d-4b34-a70f-0827d5bdc517.png">
+
 ## メール: 不要
 このアプリケーションにはメールAdd-onをつけましたが、[`rails mastodon:confirm_email`コマンドを使えばメールの受信は不要](CreateInstanceOnHeroku#%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E7%99%BB%E9%8C%B2)でした。
 
