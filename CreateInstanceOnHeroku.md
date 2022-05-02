@@ -21,6 +21,13 @@ heroku config:set OTP_SECRET=`ruby -r securerandom -e 'puts SecureRandom.hex(64)
 
 アプリケーションログの保存にPapertrailかLogentriesなどのログ収集add-onも付けておくとよいでしょう。
 
+mastodon-3.5.1のリリース後、[PumaからRedisへの接続がプールされるようになりました](https://github.com/mastodon/mastodon/pull/18171)。これに伴って、Heroku Redisへの接続数が制限を越えてしまう可能性が高くなったようです。最初から、[キャッシュ用のRedis](https://github.com/mastodon/mastodon/pull/7272)と[Sidekiq用のRdis](https://github.com/mastodon/mastodon/pull/16188)を最初から作成しておくのがよいでしょう。
+
+```
+heroku addons:create heroku-redis --as CACHE_REDIS
+heroku addons:create heroku-redis --as SIDEKIQ_REDIS
+```
+
 ## デプロイ
 コードをHerokuにデプロイします。
 
