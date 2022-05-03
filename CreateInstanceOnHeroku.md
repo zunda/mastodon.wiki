@@ -28,6 +28,8 @@ heroku addons:create heroku-redis --as CACHE_REDIS
 heroku addons:create heroku-redis --as SIDEKIQ_REDIS
 ```
 
+[稼働中のサーバにHeroku Redisを追加した記録](https://gist.github.com/zunda/1c5afcb06ac233f89e40728dfce7de4c)もあります。
+
 ## デプロイ
 コードをHerokuにデプロイします。
 
