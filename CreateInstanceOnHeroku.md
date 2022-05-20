@@ -52,7 +52,7 @@ git push heroku heroku-branch:master
 heroku run rails db:migrate
 ```
 
-アプリケーションの設定をします。`SECRET_KEY_BASE`はプラットフォーム側で設定してくれるようです。
+アプリケーションの設定をします。`SECRET_KEY_BASE`はRubyビルドパックが設定してくれます。
 
 ```
 heroku config:set \
