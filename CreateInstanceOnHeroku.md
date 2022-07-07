@@ -9,6 +9,7 @@ Herokuアプリを作成し`assets:precompile`に必要なconfig varを設定し
 ```
 export HEROKU_APP=<希望のアプリ名>
 heroku create $HEROKU_APP
+heroku stack:set heroku-20
 heroku buildpacks:add https://github.com/heroku/heroku-buildpack-apt
 heroku buildpacks:add heroku/ruby
 heroku addons:create heroku-postgresql
@@ -16,6 +17,8 @@ heroku addons:create heroku-redis
 heroku config:set OTP_SECRET=`ruby -r securerandom -e 'puts SecureRandom.hex(64)'` \
     LOCAL_DOMAIN=$HEROKU_APP.herokuapp.com
 ```
+
+Rubyのバージョンによっては`heroku-20`スタックでではなく`heroku-18`スタックを利用する必要があるかもしれません。2022-07-06現在、`heroku-22`スタックではMastodonをビルドできません。
 
 アセットのプリコンパイルの時に`OTP_SECRET`が設定されている必要があるようです。データベースの初期設定の時にドメイン名でインスタンスアカウントが作られるので`LOCAL_DOMAIN`も先に設定しておきます。カスタムドメインを利用する予定ならそちらを設定しましょう。
 
