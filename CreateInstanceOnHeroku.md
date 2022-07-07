@@ -65,7 +65,7 @@ heroku config:set \
 ```
 
 ## ユーザー登録
-最初のユーザーをadminとして登録します。初期パスワードは端末に表示されます。[2022年7月4日以降のmain](https://github.com/mastodon/mastodon/pull/18641)の場合には、`--role`オプションには`owner`を指定するべきでしょう。
+最初のユーザーをadminとして登録します。初期パスワードは端末に表示されます。[2022年7月4日以降のmain](https://github.com/mastodon/mastodon/pull/18641)の場合には、`--role`オプションには`Owner`を指定するべきでしょう。
 
 ```
 heroku run tootctl accounts create \
