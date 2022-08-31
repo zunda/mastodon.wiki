@@ -181,16 +181,23 @@ $ heroku config:set S3_HOSTNAME=s3.amazonaws.com
 [Bucketterアドオン](https://elements.heroku.com/addons/bucketeer)が利用できるかもしれません。$5/月から。
 
 ### CORSヘッダの設定
-MastodonのWebUIからJavaScriptによってリソースを読み込むことができるよう、`Allow-Access-Control-Allow-Methods`と`Access-Control-Allow-Origin`レスポンスヘッダを追加します。AWSにログインし、S3のダッシュボードからPermissions-CORS Configurationと進んで、下記のようなXMLを入力してSaveボタンをクリックしてください。
+MastodonのWebUIからJavaScriptによってリソースを読み込むことができるよう、`Allow-Access-Control-Allow-Methods`と`Access-Control-Allow-Origin`レスポンスヘッダを追加します。AWSにログインし、S3のダッシュボードからPermissions-Cross-origin resource sharing (CORS)と進んで、下記のようなJSONを入力してSaveボタンをクリックしてください。
 
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
-<CORSRule>
-    <AllowedOrigin>*</AllowedOrigin>
-    <AllowedMethod>GET</AllowedMethod>
-</CORSRule>
-</CORSConfiguration>
+```json
+[
+    {
+        "AllowedHeaders": [
+            "*"
+        ],
+        "AllowedMethods": [
+            "GET"
+        ],
+        "AllowedOrigins": [
+            "*"
+        ],
+        "ExposeHeaders": []
+    }
+]
 ```
 
 ## ソースコードへのリンク
