@@ -103,12 +103,8 @@ Hobby DevプランのHeroku Redisには同時接続数が20以内という制限
 ## メール: 不要
 このアプリケーションにはメールAdd-onをつけましたが、[`rails mastodon:confirm_email`コマンドを使えばメールの受信は不要](CreateInstanceOnHeroku#%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E7%99%BB%E9%8C%B2)でした。
 
-## アプリケーションログ: どうしよう
-このアプリケーションからPapertrailに送られているアプリケーションログは、これまででは最大16.4 MB/日でした。無料プランの制限は10 MB/日なので、50 MB/日のプラン($7/月)に移行するか、無料プランの制限のゆるいLogentriesに移行するか、記録するログを減らす必要があります。
-
-2017-05-02に`sample#`にマッチするログを記録しないようにしてみました。`log-runtime-metrics`で得られる各種メトリクスが記録されなくなります。これで無料プランの制限内におさまるといいな。
-
-2017-05-07。やはりPapertrailの容量制限を超えてしまうことがあるようです。Logentriesに移行しよう。
+## アプリケーションログ: $8/月
+2022年11月現在、Papertrailで`pid=[0-9]+ tid=[a-z0-9]+ .*INFO:`という正規表現でSidekiqのジョブの記録をフィルターすると、1日分のログは45MB程度になるようです。
 
 ## 全文検索: $9/月
 最近のMastodonではElasticsearchで全文検索が可能です。[Searchbox Elasticsearchを利用する](InstanceWithElasticsearch#searchbox-elasticsearch%E3%82%92%E4%BD%BF%E3%81%86%E5%A0%B4%E5%90%88)と$9/月程度で運用できそうです。
