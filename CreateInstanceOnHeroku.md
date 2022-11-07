@@ -22,7 +22,7 @@ Rubyのバージョンによっては`heroku-20`スタックでではなく`hero
 
 アセットのプリコンパイルの時に`OTP_SECRET`が設定されている必要があるようです。データベースの初期設定の時にドメイン名でインスタンスアカウントが作られるので`LOCAL_DOMAIN`も先に設定しておきます。カスタムドメインを利用する予定ならそちらを設定しましょう。
 
-アプリケーションログの保存にPapertrailかLogentriesなどのログ収集add-onも付けておくとよいでしょう。
+アプリケーションログの保存にPapertrailなどのログ収集add-onも付けておくとよいでしょう。
 
 mastodon-3.5.1のリリース後、[PumaからRedisへの接続がプールされるようになりました](https://github.com/mastodon/mastodon/pull/18171)。これに伴って、Heroku Redisへの接続数が制限を越えてしまう可能性が高くなったようです。最初から、[キャッシュ用のRedis](https://github.com/mastodon/mastodon/pull/7272)と[Sidekiq用のRdis](https://github.com/mastodon/mastodon/pull/16188)を最初から作成しておくのがよいでしょう。
 
