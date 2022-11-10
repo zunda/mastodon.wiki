@@ -103,8 +103,18 @@ Hobby DevプランのHeroku Redisには同時接続数が20以内という制限
 ## メール: 不要
 このアプリケーションにはメールAdd-onをつけましたが、[`rails mastodon:confirm_email`コマンドを使えばメールの受信は不要](CreateInstanceOnHeroku#%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E7%99%BB%E9%8C%B2)でした。
 
+新しいトレンドや、レポートを受け取る場合には、メールAdd-onをつけておくのが良さそうです。
+
 ## アプリケーションログ: $8/月
-2022年11月現在、Papertrailで`pid=[0-9]+ tid=[a-z0-9]+ .*INFO:`という正規表現でSidekiqのジョブの記録をフィルターすると、1日分のログは45MB程度になるようです。
+2022年11月現在、Papertrailに下記のフィルターを設定して容量を65 MB以内に抑えています。
+
+- Regex: `pid=[0-9]+ tid=[a-z0-9]+ .*INFO:`
+- String: `"context":"Job raised exception"`
+- String: `Process running mem=`
+- String: `Error R14 (Memory quota exceeded)`
+- String: `X-Accel-Mapping header missing`
+
+
 
 ## 全文検索: $9/月
 最近のMastodonではElasticsearchで全文検索が可能です。[Searchbox Elasticsearchを利用する](InstanceWithElasticsearch#searchbox-elasticsearch%E3%82%92%E4%BD%BF%E3%81%86%E5%A0%B4%E5%90%88)と$9/月程度で運用できそうです。
