@@ -9,7 +9,6 @@ Herokuアプリを作成し`assets:precompile`に必要なconfig varを設定し
 ```
 export HEROKU_APP=<希望のアプリ名>
 heroku create $HEROKU_APP
-heroku stack:set heroku-20
 heroku buildpacks:add https://github.com/heroku/heroku-buildpack-apt
 heroku buildpacks:add heroku/ruby
 heroku addons:create heroku-postgresql
@@ -48,6 +47,8 @@ git push heroku heroku-branch:master
 ```
 
 `git push`コマンドでHerokuへのコードのデプロイとHerokuでのアプリケーションのビルドが行われます。数分かかるのでしばらく待ちます。うまくいかなかった場合には端末にエラーメッセージが表示されているかもしれません。
+
+Gemの拡張ライブラリのコンパイルに失敗した場合にはスタックのバージョンを下げてデプロイをやりなおす必要があるかもしれません。必要な場合には`heroku stack:set heroku-20`を実行してください。
 
 データベースの初期設定をします。
 
