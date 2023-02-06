@@ -13,37 +13,19 @@
 |2019年2月15日|389|540|21010|-|
 |2023年2月6日|740|1.3K|107K|-|
 
-## Dyno: $7/月
-Mastodonはweb (Puma)、worker (Sidekiq)それぞれ1 dynoを割り当てるようにコードが書かれています。Herokuでは、CPU負荷よりもメモリが主な制限になっているようです。Pumaのプロセスあたりのスレッド数を5から3にすることで、PumaとSidekiqをメモリ512MBのdyno 1台に詰め込むことができました。
+## Dyno: $12/月
+このインスタンスでは、PumaでHTTPSのリクエストを受けるHerokuアプリケーションと、Node.jsでWebSocketのリクエストを受けるHerokuアプリケーションの2つのアプリケーションで運用しています。Pumaのアプリケーションでは常時稼働とカスタムドメインでのTLS接続のため、Basic Dyno ($7/月)を利用しています。Node.jsのアプリケーションはデフォルトドメイン(`*.herokuapp.com`)でTLS接続を受けることができるため、Eco Dyno (Herokuアカウントの合計で$5/月で1000時間/月まで稼働可能)を利用しています。
 
-Web dynoは、デフォルトの[2プロセス×5スレッドでは、total memoryの使用量は最大320 MB程度](https://mastodon.zunda.ninja/@zundan/5119)でした。下記のコマンドでプロセスあたりの[スレッド数を3にすると、290 MB程度](https://mastodon.zunda.ninja/@zundan/7081)になりました。
+SSL証明書はBasic Dyno以上で利用できる[Automated Certificate Management](https://devcenter.heroku.com/articles/automated-certificate-management)を利用しています。レジストラに支払っているドメイン費用はこの記事には含めません。
 
-```
-heroku config:set MAX_THREADS=3
-```
+デプロイ時の動作試験のためのPuma用とNode.js用の2つのアプリケーションもEco Dynoを利用して、必要な時のみ稼働させています。デプロイ時のデータベースマイグレーションのためのrelease dynoにもEco Dynoを利用しています。2023年1月には合計748時間ほどのEco Dyno時間を消費しました。
 
-Worker dynoの[メモリ使用量は230 MB程度](https://mastodon.zunda.ninja/@zundan/5119)でした。
-
-というわけで、
+Puma用のHerokuアプリケーションのweb dynoではSidekiqも1スレッド走らせています。下記のような`Procfile`でいずれかのコマンドが終了した場合に他方のコマンドもgraceful shutdownするようにしてあります。`release`行で、デプロイ時にデータベースのマイグレーションとキャッシュの消去をしています。
 
 ```
-heroku ps:scale web=1 worker=0
+web: trap '' SIGTERM; BIND=0.0.0.0 puma -C config/puma.rb & sleep 25; sidekiq -c ${SIDEKIQ_THREADS:-5} & wait -n; kill -SIGTERM -$$; wait
+release: rake db:migrate && rails runner Rails.cache.clear
 ```
-
-して、下記のような[Procfile](https://github.com/zunda/mastodon/blob/zunda-ninja-on-heroku/Procfile)で1 dynoに詰めて運用しています。
-
-```
-web: puma -C config/puma.rb & sidekiq & wait -n
-release: rake db:migrate
-```
-
-2018年2月21日ごろから使用メモリ量が少し増えたようです。トラフィックの変化がないのにCPU負荷が増えていたので、スレッド数をすこし下げてみました。
-
-なお、`release:`の行を書いておくと[デプロイのたびに実行してくれます](https://devcenter.heroku.com/articles/release-phase)。
-
-有料のDynoには[SSL証明書がついてきます](https://devcenter.heroku.com/articles/ssl)。ドメイン自体の費用はこの記事には含めていません。
-
-[Stream API用のDyno](CreateInstanceOnHeroku#streaming-api%E3%81%AE%E6%9C%89%E5%8A%B9%E5%8C%96)はタイムラインを眺めている時のみ必要なので、Free dynoでオートスケールもどきしてみます。
 
 ## Heroku Postgres: $50/月
 
