@@ -34,9 +34,7 @@ release: rake db:migrate && rails runner Rails.cache.clear
 プロダクション用の2つのHerokuアプリケーションでは、一般用の他、キャッシュ用とSidekiq用を含めて3つのMiniプランのHeroku Redis (3×$3/月)を利用しています。ステージング用には1つのMiniプランのHeroku Redis ($3/月)を利用しています。
 
 ## それそれのプロセスのスレッド数
-Puma用アプリとNode.js用アプリのそれぞれのweb dynoでSidekiqも走らせています。Node.js用アプリのSidekiqでは`schedule`キューは走らせていません。
-
-これも含めてconfig varは下記のようにしてあります。
+Puma用アプリとNode.js用アプリのそれぞれのweb dynoでSidekiqも走らせています。Node.js用アプリのSidekiqでは`schedule`キューは走らせていません。2つのアプリのconfig varは下記のようになっています。
 
 | 項目 | 設定ファイル | config var | Pumaアプリ | Node.jsアプリ |
 |---|---|---|--:|--:|
@@ -45,6 +43,13 @@ Puma用アプリとNode.js用アプリのそれぞれのweb dynoでSidekiqも走
 | Pumaからのデータベース接続数 | `config/database.yml` | `DB_POOL` | 4 | - |
 | Sidekiq スレッド数 | `Procfile`で`sidekiq -c ${SIDEKIQ_THREADS:-5}` | `SIDEKIQ_THREADS` | 1 | 7 |
 | npm worker数 | `streaming/index.js` | `STREAMING_CLUSTER_NUM` | - | 3 |
+
+Rubyを3.2に上げてからときおりPumaの動作速度が落ちる現象が見られました。下記のようなconfig varを追加してfull GCを抑制したところ解消しました。
+
+| config var | Pumaアプリ | `gc.c`でのデフォルト値との比較 |
+|---|--:|---|
+| `RUBY_GC_HEAP_OLDOBJECT_LIMIT_FACTOR` | 4.0 | 2倍 |
+| `RUBY_GC_OLDMALLOC_LIMIT` | 67108864 | 4倍 |
 
 ## Amazon S3: $0.22 (無料期間内) $1.56 (無料期間後)
 2017年5、9月分は下記のような使用量となりました。
