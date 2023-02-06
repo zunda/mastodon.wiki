@@ -34,16 +34,17 @@ release: rake db:migrate && rails runner Rails.cache.clear
 プロダクション用の2つのHerokuアプリケーションでは、一般用の他、キャッシュ用とSidekiq用を含めて3つのMiniプランのHeroku Redis (3×$3/月)を利用しています。ステージング用には1つのMiniプランのHeroku Redis ($3/月)を利用しています。
 
 ## それそれのプロセスのスレッド数
+Puma用アプリとNode.js用アプリのそれぞれのweb dynoでSidekiqも走らせています。Node.js用アプリのSidekiqでは`schedule`キューは走らせていません。
 
 これも含めてconfig varは下記のようにしてあります。
 
-| 項目 | 設定ファイル | config var | 内容 |
-|---|---|---|--:|
-| Puma worker(プロセス)数 | ` config/puma.rb` | `WEB_CONCURRENCY` | 1 |
-| Puma スレッド数 | ` config/puma.rb` | `MAX_THREADS` | 2 |
-| Pumaからのデータベース接続数 | `config/database.yml` | `DB_POOL` | 6 |
-| Sidekiq スレッド数 | `Procfile`で`sidekiq -c ${SIDEKIQ_THREADS:-5}` | `SIDEKIQ_THREADS` | 2 |
-| npm worker数 | `streaming/index.js` | `STREAMING_CLUSTER_NUM` | 3 |
+| 項目 | 設定ファイル | config var | Pumaアプリ | Node.jsアプリ |
+|---|---|---|--:|--:|
+| Puma worker(プロセス)数 | `config/puma.rb` | `WEB_CONCURRENCY` | 1 | - |
+| Puma スレッド数 | `config/puma.rb` | `MAX_THREADS` | 3 | - |
+| Pumaからのデータベース接続数 | `config/database.yml` | `DB_POOL` | 4 | - |
+| Sidekiq スレッド数 | `Procfile`で`sidekiq -c ${SIDEKIQ_THREADS:-5}` | `SIDEKIQ_THREADS` | 1 | 7 |
+| npm worker数 | `streaming/index.js` | `STREAMING_CLUSTER_NUM` | - | 3 |
 
 ## Amazon S3: $0.22 (無料期間内) $1.56 (無料期間後)
 2017年5、9月分は下記のような使用量となりました。
@@ -90,8 +91,6 @@ release: rake db:migrate && rails runner Rails.cache.clear
 - String: `Process running mem=`
 - String: `Error R14 (Memory quota exceeded)`
 - String: `X-Accel-Mapping header missing`
-
-
 
 ## 全文検索: $9/月
 最近のMastodonではElasticsearchで全文検索が可能です。[Searchbox Elasticsearchを利用する](InstanceWithElasticsearch#searchbox-elasticsearch%E3%82%92%E4%BD%BF%E3%81%86%E5%A0%B4%E5%90%88)と$9/月程度で運用できそうです。2023年1月現在は利用していません。
