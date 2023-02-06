@@ -44,9 +44,9 @@ Puma用アプリとNode.js用アプリのそれぞれのweb dynoでSidekiqも走
 | Sidekiq スレッド数 | `Procfile`で`sidekiq -c ${SIDEKIQ_THREADS:-5}` | `SIDEKIQ_THREADS` | 1 | 7 |
 | npm worker数 | `streaming/index.js` | `STREAMING_CLUSTER_NUM` | - | 3 |
 
-Rubyを3.2に上げてからときおりPumaの動作速度が落ちる現象が見られました。下記のようなconfig varを追加してfull GCを抑制したところ解消しました。
+Rubyを3.2に上げてからときおりPumaの動作速度が落ちる現象が見られました。下記のようなconfig varを追加してfull GCを抑制したところ解消しました。デフォルト値はRubyのソースコードのうち`gc.c`に定義されています。
 
-| config var | Pumaアプリ | `gc.c`でのデフォルト値との比較 |
+| config var | Pumaアプリ | デフォルト値の |
 |---|--:|---|
 | `RUBY_GC_HEAP_OLDOBJECT_LIMIT_FACTOR` | 4.0 | 2倍 |
 | `RUBY_GC_OLDMALLOC_LIMIT` | 67108864 | 4倍 |
