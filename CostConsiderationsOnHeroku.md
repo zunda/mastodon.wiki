@@ -2,8 +2,7 @@
 
 ---
 
-1アカウントインスタンス https://mastodon.zunda.ninja/ のHerokuでの運用経験から、どのような費用がかかるかまとめてみました。
-合計$60/月程度となりました。全文検索する場合には、さらに＄9/月程度かかりそうです。
+1アカウントインスタンス https://mastodon.zunda.ninja/ のHerokuでの運用経験から、どのような費用がかかるかまとめてみました。ステージング用アプリのリソースを含めて合計$60/月程度となりました。全文検索する場合には、さらに＄9/月程度かかりそうです。
 
 2017年4月15日から運用を始めました。下記のような成長過程を辿っています。
 
@@ -27,14 +26,18 @@ web: trap '' SIGTERM; BIND=0.0.0.0 puma -C config/puma.rb & sleep 25; sidekiq -c
 release: rake db:migrate && rails runner Rails.cache.clear
 ```
 
-## Heroku Postgres: $50/月
+## Heroku Postgres: $55/月
 
 - 無料のHobby-devプランの制限10,000行を超えたのは1週間弱のことでした
 - 現在の行数の増加は1日あたり3,400行程度です。Hobby-basicプラン($9/月)の制限10,000,000行に達するには8年程度かかりそうです
-- 2019年2月15日に10,000,000行に到達しました。8年とか書いたの誰だよw Standard-0プラン($50/月)に[移行しました](https://mastodon.zunda.ninja/@zundan/101598034343085307)。
+- 2019年2月15日に10,000,000行に到達しました。8年とか書いたの誰だよw Standard-0プラン ($50/月)に[移行しました](https://mastodon.zunda.ninja/@zundan/101598034343085307)。
 
-## Heroku Redis: 無料
-Hobby DevプランのHeroku Redisには同時接続数が20以内という制限があります(Heroku PostgresのHobbyプランでも同様です)。Puma、Sidekiq、npmをデフォルトのプロセス・スレッド数で稼働させると若干足りないので、Sidekiqのスレッド数をデフォルトより減らしてあります。
+- ステージング用にはMiniプランのHeroku Postgres ($5/月)を利用しています。
+
+## Heroku Redis: $12/月
+プロダクション用の2つのHerokuアプリケーションでは、一般用の他、キャッシュ用とSidekiq用を含めて3つのMiniプランのHeroku Redis (3×$3/月)を利用しています。ステージング用には1つのMiniプランのHeroku Redis ($3/月)を利用しています。
+
+## それそれのプロセスのスレッド数
 
 これも含めてconfig varは下記のようにしてあります。
 
@@ -48,7 +51,7 @@ Hobby DevプランのHeroku Redisには同時接続数が20以内という制限
 
 ## Amazon S3: $0.22 (無料期間内) $1.56 (無料期間後)
 2017年5、9月分は下記のような使用量となりました。
-無料期間の過ぎた2018年6月分では下記のようになりました。
+無料期間の過ぎた2018年6月分では下記のようになりました。リモートメディアのキャッシュの消去に加えてユーザーアーカイブの消去も始めた2023年1月分には$1.35となりました。
 
 | 項目 | 2017年5月分使用量 | 料金 | 2017年9月分使用量 | 料金 | 2018年6月分使用量| 料金 |
 |---|---|---|---|---|---|---|
@@ -73,9 +76,10 @@ Hobby DevプランのHeroku Redisには同時接続数が20以内という制限
 | $0.023/GB first 50TB/month | 0 | $0.00 | 3.5682 GB-Mo | $0.08 | 55.228 GB-Mo | $1.27 |
 | 合計 | --- | $0.05 | --- | $0.22 | --- | $1.56 |
 
-リモートからキャッシュしているメディアの古いものを消すことで保管費用を節約できます。[Advanced Scheduler](https://elements.heroku.com/addons/advanced-scheduler)で毎週`tootctl media remove`を実行しています。無料プランでは合計100回まで実行してもらえそうです。
 
-<img width="593" alt="Screen Shot 2022-02-17 at 00 49 01" src="https://user-images.githubusercontent.com/30968/154382905-4498f45c-f73d-4b34-a70f-0827d5bdc517.png">
+リモートのメディアやアーカイブの古いものを消すことで保管費用を節約できます。
+
+<img width="1025" alt="Screen Shot 2023-02-06 at 05 36 48" src="https://user-images.githubusercontent.com/30968/216891961-2d126333-9772-405f-ae66-8b8c243a217d.png">
 
 ## メール: 不要
 このアプリケーションにはメールAdd-onをつけましたが、[`rails mastodon:confirm_email`コマンドを使えばメールの受信は不要](CreateInstanceOnHeroku#%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E7%99%BB%E9%8C%B2)でした。
