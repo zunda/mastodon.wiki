@@ -358,7 +358,55 @@ Streaming APIに新しく作ったアプリケーションを使うように設�
 heroku config:set STREAMING_API_BASE_URL=wss://$STREAMING_APP_NAME.herokuapp.com -a $APP_NAME
 ```
 
-Puma、Sidekiq、Nodeのプロセス数やスレッド数によっては、PostgreSQLやRedisへの接続数がプランの制限を超える可能性がある。その場合は適宜調整する。
+Puma、Sidekiq、Nodeのプロセス数やスレッド数によっては、PostgreSQLやRedisへの接続数がプランの制限を超える可能性があります。その場合は適宜調整が必要です。
+
+## Faviconを変更する
+`app/javascript/images/logo.svg`として透明な背景のSVGを、`app/javascript/images/app-icon.svg`として不透明な背景で余白のあるSVGを用意しておいて、rakeタスクにpngファイルとicoファイルを生成してもらいます。
+
+```
+$ sudo apt install librsvg2-bin
+$ RAILS_ENV=development bundle exec rake branding:generate_app_icons
+```
+
+ファイルがごっそり変更されます。
+
+```
+$ git status
+  :
+	modified:   app/javascript/icons/android-chrome-144x144.png
+	modified:   app/javascript/icons/android-chrome-192x192.png
+	modified:   app/javascript/icons/android-chrome-256x256.png
+	modified:   app/javascript/icons/android-chrome-36x36.png
+	modified:   app/javascript/icons/android-chrome-384x384.png
+	modified:   app/javascript/icons/android-chrome-48x48.png
+	modified:   app/javascript/icons/android-chrome-512x512.png
+	modified:   app/javascript/icons/android-chrome-72x72.png
+	modified:   app/javascript/icons/android-chrome-96x96.png
+	modified:   app/javascript/icons/apple-touch-icon-1024x1024.png
+	modified:   app/javascript/icons/apple-touch-icon-114x114.png
+	modified:   app/javascript/icons/apple-touch-icon-120x120.png
+	modified:   app/javascript/icons/apple-touch-icon-144x144.png
+	modified:   app/javascript/icons/apple-touch-icon-152x152.png
+	modified:   app/javascript/icons/apple-touch-icon-167x167.png
+	modified:   app/javascript/icons/apple-touch-icon-180x180.png
+	modified:   app/javascript/icons/apple-touch-icon-57x57.png
+	modified:   app/javascript/icons/apple-touch-icon-60x60.png
+	modified:   app/javascript/icons/apple-touch-icon-72x72.png
+	modified:   app/javascript/icons/apple-touch-icon-76x76.png
+	modified:   app/javascript/icons/favicon-16x16.png
+	modified:   app/javascript/icons/favicon-32x32.png
+	modified:   app/javascript/icons/favicon-48x48.png
+	modified:   app/javascript/images/app-icon.svg
+	modified:   app/javascript/images/logo.svg
+	modified:   public/favicon.ico
+```
+
+変更点をcommitしてデプロイします。
+
+```
+$ git add public/favicon.ico app/javascript/{icons,images}
+$ git commit
+```
 
 # 参考文献
 - https://docs.joinmastodon.org/administration/
