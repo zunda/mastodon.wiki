@@ -363,6 +363,8 @@ Puma、Sidekiq、Nodeのプロセス数やスレッド数によっては、Postg
 ## Faviconを変更する
 `app/javascript/images/logo.svg`として透明な背景のSVGを、`app/javascript/images/app-icon.svg`として不透明な背景で余白のあるSVGを用意しておいて、rakeタスクにpngファイルとicoファイルを生成してもらいます。
 
+(追記) `rel="mask-icon"`のため、`app/javascript/images/logo-symbol-icon.svg`の変更も必要なようです。
+
 ```
 $ sudo apt install librsvg2-bin
 $ RAILS_ENV=development bundle exec rake branding:generate_app_icons
