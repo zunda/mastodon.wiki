@@ -363,14 +363,19 @@ Puma、Sidekiq、Nodeのプロセス数やスレッド数によっては、Postg
 ## Faviconを変更する
 `app/javascript/images/logo.svg`として透明な背景のSVGを、`app/javascript/images/app-icon.svg`として不透明な背景で余白のあるSVGを用意しておいて、rakeタスクにpngファイルとicoファイルを生成してもらいます。
 
-(追記) `rel="mask-icon"`のため、`app/javascript/images/logo-symbol-icon.svg`の変更も必要なようです。
-
 ```
 $ sudo apt install librsvg2-bin
 $ RAILS_ENV=development bundle exec rake branding:generate_app_icons
 ```
 
 ファイルがごっそり変更されます。
+
+
+さらに、Safariの非アクティブなタブのアイコンには、黒1色で背景が透明なSVGを`app/javascript/images/logo-symbol-icon.svg`として用意する必要があるようです。不透明部分の色は、`app/views/layouts/application.html.haml`下記の行で変更します。
+
+```haml
+%link{ rel: 'mask-icon', href: asset_pack_path('media/images/logo-symbol-icon.svg'), color: '#6364FF' }/
+```
 
 ```
 $ git status
@@ -400,13 +405,15 @@ $ git status
 	modified:   app/javascript/icons/favicon-48x48.png
 	modified:   app/javascript/images/app-icon.svg
 	modified:   app/javascript/images/logo.svg
+	modified:   app/javascript/images/logo-symbol-icon.svg
+        modified:   app/views/layouts/application.html.haml
 	modified:   public/favicon.ico
 ```
 
 変更点をcommitしてデプロイします。
 
 ```
-$ git add public/favicon.ico app/javascript/{icons,images}
+$ git add public/favicon.ico app/javascript/{icons,images} app/views/layouts/application.html.haml
 $ git commit
 ```
 
