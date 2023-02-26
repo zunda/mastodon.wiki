@@ -370,7 +370,6 @@ $ RAILS_ENV=development bundle exec rake branding:generate_app_icons
 
 ファイルがごっそり変更されます。
 
-
 さらに、Safariの非アクティブなタブのアイコンには、黒1色で背景が透明なSVGを`app/javascript/images/logo-symbol-icon.svg`として用意する必要があるようです。不透明部分の色は、`app/views/layouts/application.html.haml`下記の行で変更します。
 
 ```haml
@@ -416,6 +415,8 @@ $ git status
 $ git add public/favicon.ico app/javascript/{icons,images} app/views/layouts/application.html.haml
 $ git commit
 ```
+
+副作用として、設定画面の左上のアイコンが、`app/javascript/images/logo.svg`のものになります。
 
 # 参考文献
 - https://docs.joinmastodon.org/administration/
