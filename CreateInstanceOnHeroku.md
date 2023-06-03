@@ -123,6 +123,15 @@ https://aws.amazon.com/ からログインし、[AWS Management Console](https:/
 
 して作成する。
 
+(2023-06-03追記) 現在は、Access Control List (ACL)を有効にする必要があるようです。このサーバでは、バケットのダッシュボードからPermissionsタブを開きAccess control list (ACL)節を確認すると下記のようになっていました。
+
+| Grantee | Objects | Bucket ACL |
+|---|---|---|
+| Bucket owner (your AWS account) | List, Write | Read, Write |
+| Everyone (public access) | - | - |
+| Authenticated users group (anyone with an AWS account) | - | - |
+| S3 log delivery group | - | - |
+
 ### IAMユーザーの作成
 まずIAMユーザーに付与する権限を定義します。
 
