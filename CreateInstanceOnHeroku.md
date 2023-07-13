@@ -10,6 +10,7 @@ Herokuアプリを作成し`assets:precompile`に必要なconfig varを設定し
 export HEROKU_APP=<希望のアプリ名>
 heroku create $HEROKU_APP
 heroku buildpacks:add https://github.com/heroku/heroku-buildpack-apt
+heroku buildpacks:add heroku/nodejs
 heroku buildpacks:add heroku/ruby
 heroku addons:create heroku-postgresql
 heroku addons:create heroku-redis
@@ -22,6 +23,8 @@ heroku config:set OTP_SECRET=`ruby -r securerandom -e 'puts SecureRandom.hex(64)
 アセットのプリコンパイルの時に`OTP_SECRET`が設定されている必要があるようです。データベースの初期設定の時にドメイン名でインスタンスアカウントが作られるので`LOCAL_DOMAIN`も先に設定しておきます。カスタムドメインを利用する予定ならそちらを設定しましょう。
 
 アセットのプリコンパイルがNode.jsからの`ERR_OSSL_EVP_UNSUPPORTED`のようなエラーで失敗する場合には上記のように`NODE_OPTIONS`を`--openssl-legacy-provider`に設定しておく必要があるようです。
+
+Railsが7に更新された頃から、`heroku/nodejs`ビルドパックを追加しておかないと、`assets:precompile`が`error Command "webpack" not found.`といったエラーで失敗するようになりました。
 
 `RAILS_SERVE_STATIC_FILES`は、[Add cache headers to static files served through Rails](https://github.com/mastodon/mastodon/pull/24120)のマージされていない環境では`enabled`とします。
 
