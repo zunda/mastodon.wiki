@@ -14,13 +14,14 @@ heroku buildpacks:add heroku/ruby
 heroku addons:create heroku-postgresql
 heroku addons:create heroku-redis
 heroku config:set OTP_SECRET=`ruby -r securerandom -e 'puts SecureRandom.hex(64)'` \
+    NODE_OPTIONS=--openssl-legacy-provider \
     LOCAL_DOMAIN=$HEROKU_APP.herokuapp.com \
     RAILS_SERVE_STATIC_FILES=true
 ```
 
-Rubyのバージョンによっては`heroku-20`スタックでではなく`heroku-18`スタックを利用する必要があるかもしれません。2022-07-06現在、`heroku-22`スタックではMastodonをビルドできません。
-
 アセットのプリコンパイルの時に`OTP_SECRET`が設定されている必要があるようです。データベースの初期設定の時にドメイン名でインスタンスアカウントが作られるので`LOCAL_DOMAIN`も先に設定しておきます。カスタムドメインを利用する予定ならそちらを設定しましょう。
+
+アセットのプリコンパイルがNode.jsからの`ERR_OSSL_EVP_UNSUPPORTED`のようなエラーで失敗する場合には上記のように`NODE_OPTIONS`を`--openssl-legacy-provider`に設定しておく必要があるようです。
 
 `RAILS_SERVE_STATIC_FILES`は、[Add cache headers to static files served through Rails](https://github.com/mastodon/mastodon/pull/24120)のマージされていない環境では`enabled`とします。
 
