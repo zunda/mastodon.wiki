@@ -39,6 +39,12 @@ heroku addons:create heroku-redis --as SIDEKIQ_REDIS
 
 [稼働中のサーバにHeroku Redisを追加した記録](https://gist.github.com/zunda/1c5afcb06ac233f89e40728dfce7de4c)もあります。
 
+[リードレプリカを有効化するプルリクエスト](https://github.com/mastodon/mastodon/pull/25977)がマージされている場合は、`READ_DATABASE_URL`にも有効なデータベース接続を設定しておく必要があります。上記で作成したHeroku Postgresのアドオン名(`postgres-abcd-1234`の形式)を参照して、下記のように設定します。
+
+```
+heroku addons:attach postgres-abcd-1234 --as READ_DATABASE
+```
+
 ## デプロイ
 コードをHerokuにデプロイします。
 
