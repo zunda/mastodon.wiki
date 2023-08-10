@@ -21,10 +21,10 @@ heroku config:set OTP_SECRET=`ruby -r securerandom -e 'puts SecureRandom.hex(64)
 
 アセットのプリコンパイルの時に`OTP_SECRET`が設定されている必要があるようです。
 
-データベースの初期設定の時にドメイン名でインスタンスアカウントが作られるので`LOCAL_DOMAIN`も先に設定しておきます。カスタムドメインを利用する予定ならそちらを設定しましょう。[Herokuアプリケーションのデフォルトドメインは推測不能なものになりました](https://devcenter.heroku.com/changelog-items/2640)。設定されたデフォルトドメインを利用して`LOCAL_DOMAIN`を設定します。
+データベースの初期設定の時にドメイン名でインスタンスアカウントが作られるので`LOCAL_DOMAIN`も先に設定しておきます。カスタムドメインを利用する予定ならそちらを設定しましょう。[Herokuアプリケーションのデフォルトドメインは推測不能なものになりました](https://devcenter.heroku.com/changelog-items/2640)。設定されたデフォルトドメインを`heroku domain`コマンドで参照して`LOCAL_DOMAIN`を設定します。
 
 ```
-$ heroku domains
+heroku domains
 === example-app Heroku Domain
 
 example-app-1234567890ab.herokuapp.com
