@@ -2,7 +2,7 @@
 
 # Heroku CLIとgitコマンドを使ってデプロイする
 ## Herokuアプリの準備
-Herokuアプリを作成し`assets:precompile`に必要なconfig varを設定します。heroku/rubyビルドパックでNode 12をインストールするようになったので、heroku/nodeビルドパックを利用する必要はなくなりました。
+Herokuアプリを作成し、必要なビルドパックを設定し、`assets:precompile`に必要なconfig varを設定します。
 
 `export HEROKU_APP=<アプリ名>`しておくことで、Heroku CLIに`-a`オプションを渡す必要がなくなります。
 
