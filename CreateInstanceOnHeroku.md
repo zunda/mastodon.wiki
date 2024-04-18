@@ -14,11 +14,14 @@ heroku buildpacks:add heroku/nodejs
 heroku buildpacks:add heroku/ruby
 heroku addons:create heroku-postgresql
 heroku addons:create heroku-redis
-heroku config:set OTP_SECRET=`ruby -r securerandom -e 'puts SecureRandom.hex(64)'` \
-    RAILS_SERVE_STATIC_FILES=true
 ```
 
 アセットのプリコンパイルの時に`OTP_SECRET`が設定されている必要があるようです。
+
+```
+heroku config:set OTP_SECRET=`ruby -r securerandom -e 'puts SecureRandom.hex(64)'` \
+    RAILS_SERVE_STATIC_FILES=true
+```
 
 データベースの初期設定の時にドメイン名でインスタンスアカウントが作られるので`LOCAL_DOMAIN`も先に設定しておきます。カスタムドメインを利用する予定ならそちらを設定しましょう。[Herokuアプリケーションのデフォルトドメインは推測不能なものになりました](https://devcenter.heroku.com/changelog-items/2640)。設定されたデフォルトドメインを`heroku domain`コマンドで参照して`LOCAL_DOMAIN`を設定します。
 
@@ -34,6 +37,26 @@ example-app-1234567890ab.herokuapp.com
 ```
 heroku config:set LOCAL_DOMAIN=`heroku domains --json | jq -r '.[] | select(.kind=="heroku").hostname'`
 ```
+
+2024年4月17日に[ActiveRecord Encryptionを利用するようになって](https://github.com/mastodon/mastodon/pull/29831)から、下記のように追加の環境変数の設定が必要になりました。
+
+```
+The ActiveRecord encryption feature requires that these variables are set:
+
+  - ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY
+  - ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT
+  - ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY
+
+Run `bin/rails db:encryption:init` to generate values and then assign the environment variables.
+```
+
+手元にMastodonの走る環境を用意してキーやソルトを生成し、Herokuアプリのconfig varに設定してみました。
+
+```
+$ bundle install
+$ heroku config:set `RAILS_ENV=production bin/rails db:encryption:init | sed -n '/key/s/^ *\(.*\): /ACTIVE_RECORD_ENCRYPTION_\U\1=/p'`
+```
+
 
 アセットのプリコンパイルがNode.jsからの`ERR_OSSL_EVP_UNSUPPORTED`のようなエラーで失敗する場合には上記のように`NODE_OPTIONS`を`--openssl-legacy-provider`に設定しておく必要があるようです。
 
