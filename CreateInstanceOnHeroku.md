@@ -9,12 +9,15 @@ Herokuアプリを作成し、必要なビルドパックを設定し、`assets:
 ```
 export HEROKU_APP=<希望のアプリ名>
 heroku create $HEROKU_APP
+heroku buildpacks:add https://github.com/heroku/heroku-buildpack-activestorage-preview
 heroku buildpacks:add https://github.com/heroku/heroku-buildpack-apt
 heroku buildpacks:add heroku/nodejs
 heroku buildpacks:add heroku/ruby
 heroku addons:create heroku-postgresql
 heroku addons:create heroku-redis
 ```
+
+https://github.com/heroku/heroku-buildpack-activestorage-preview はffmpeg関連のバイナリを提供してくれます。圧縮後のSlugの大きさが、heroku-24でAptfileでffmpeg関連のパッケージを入れた場合の630MB前後から270MBへと改善されます。このビルドパックを利用する場合は、`Aptfile`から関連のパッケージを除き、`.profile`から関連のパスを除くことができます。
 
 アセットのプリコンパイルの時に`OTP_SECRET`が設定されている必要があるようです。
 
