@@ -57,7 +57,7 @@ Run `bin/rails db:encryption:init` to generate values and then assign the enviro
 
 ```
 $ bundle install
-$ heroku config:set `RAILS_ENV=production bin/rails db:encryption:init | sed -n '/key/s/^ *\(.*\): /ACTIVE_RECORD_ENCRYPTION_\U\1=/p'`
+$ heroku config:set `RAILS_ENV=production bin/rails db:encryption:init | grep ^ACTIVE_RECORD_ENCRYPTION_'`
 ```
 
 
