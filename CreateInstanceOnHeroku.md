@@ -96,6 +96,8 @@ git push heroku heroku-branch:master
 
 Slugの大きさが制限を越えてデプロイできなかった場合には、[Heroku Help](https://help.heroku.com/)よりサポートチケットで関連するアプリのSlugの大きさの制限の緩和を依頼する必要があります。
 
+Redisへの接続が自己署名証明書によるTLSの場合には、デプロイ前に、[PumaとSidekiqへの変更](https://github.com/zunda/mastodon/commit/a7484d6df49aab591a922627679993a8dd197203)や[ストリーミングへの変更](https://github.com/zunda/mastodon/commit/5b0d470412c98ba1ca337b1a431044ea100392a7)が必要でしょう。
+
 データベースの初期設定をします。
 
 ```
