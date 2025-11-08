@@ -9,9 +9,9 @@
 |2023年2月6日|740|1.3K|107K|-|
 
 ## Dyno: $12/月
-このインスタンスでは、PumaでHTTPSのリクエストを受けるHerokuアプリケーションと、Node.jsでWebSocketのリクエストを受けるHerokuアプリケーションの2つのアプリケーションで運用しています。Pumaのアプリケーションでは常時稼働とカスタムドメインでのTLS接続のため、Basic Dyno ($7/月)を利用しています。Node.jsのアプリケーションはデフォルトドメイン(`*.herokuapp.com`)でTLS接続を受けることができるため、Eco Dyno (Herokuアカウントの合計で$5/月で1000時間/月まで稼働可能)を利用しています。
+このインスタンスでは、PumaでHTTPSのリクエストを受けるHerokuアプリケーションと、Node.jsでWebSocketのリクエストを受けるHerokuアプリケーションの2つのアプリケーションで運用しています。Pumaのアプリケーションでは常時稼働とカスタムドメインでのTLS接続のため、Basic Dyno ($7/月)を利用しています。Node.jsのアプリケーションは、Eco Dyno (Herokuアカウントの合計で$5/月で1000時間/月まで稼働可能)を利用しています。
 
-SSL証明書はBasic Dyno以上で利用できる[Automated Certificate Management](https://devcenter.heroku.com/articles/automated-certificate-management)を利用しています。レジストラに支払っているドメイン費用はこの記事には含めません。
+SSL証明書は[Automated Certificate Management](https://devcenter.heroku.com/articles/automated-certificate-management)を利用しています。レジストラに支払っているドメイン費用はこの記事には含めません。
 
 デプロイ時の動作試験のためのPuma用とNode.js用の2つのアプリケーションもEco Dynoを利用して、必要な時のみ稼働させています。デプロイ時のデータベースマイグレーションのためのrelease dynoにもEco Dynoを利用しています。2023年1月には合計748時間ほどのEco Dyno時間を消費しました。
 
